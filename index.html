@@ -918,9 +918,9 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
 }
 @media (min-width:960px){.faltam .mono .ini{font-size:7.4rem;line-height:.9}.faltam .mono{display:grid;justify-items:center;width:max-content}.faltam .mono .lin{margin:14px auto 10px}.faltam .mono .dt{padding-left:.3em;text-align:center}.faltam .mono .dt{font-size:.72rem}.faltam{column-gap:96px}}
 @media (min-width:1500px){.faltam .mono .ini{font-size:8.6rem}}
-.faltam.rev-tudo{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
-.faltam.rev-tudo.vem{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.faltam.rev-tudo{opacity:1;transform:none;transition:none}}
+.faltam.rev-tudo>*{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.faltam.rev-tudo.vem>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.faltam.rev-tudo>*{opacity:1;transform:none;transition:none}}
 /* iPhone: o fundo da primeira tela vai até o fim da tela (atrás da barra do Safari); o conteúdo continua na mesma posição */
 @supports (height:100lvh){
   @media (max-width:959px){
@@ -930,6 +930,10 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
 }
 @media (max-width:959px){.topo{padding-top:env(safe-area-inset-top,0px)}}
 html{background:#222c1f}
+#grande-dia,#como-chegar,.fecho{background-color:var(--creme)}
+.fecho{background-color:var(--creme)}
+body{background:#222c1f}
+@media (min-width:960px){.faltam{margin-top:0;padding-top:129px;box-shadow:0 0 0 100vmax var(--creme);clip-path:inset(0 -100vmax)}}
 </style>
 <script>
 /* =====================================================================
@@ -952,7 +956,7 @@ xale:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M20 26 C40 16 
 };
 
 const CASAL = {
-  rascunho: true,
+  rascunho: false,
   tema: "fino",            // "fino" (verde profundo, marfim e bronze) ou "azul" (verde e azul-poeira)
 
   noiva: "Carine",
