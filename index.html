@@ -198,6 +198,7 @@ html.intro-go .selo.fora .gira{animation-play-state:paused}
 .faltam .quando{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.25;color:var(--folha)}
 </style>
 <section id="inicio" aria-label="Início">
+  <i id="grad-topo" aria-hidden="true"></i>
   <figure class="fotos-base foto-fundo" data-foto="capa" data-rotulo="Foto do local"></figure>
   <div class="hero">
     <h1><span class="nm" data-bind="noiva">Carine</span><span class="nm"><em><span class="e">&amp;</span> <span data-bind="noivo">Vinicius</span></em></span></h1>
@@ -954,8 +955,9 @@ body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
 html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#1b2418}
 html,body{background:#1b2418}
+#grad-topo{display:none}
 @media (max-width:959px){
-  #inicio .foto-fundo::after{content:"";display:block!important;opacity:1!important;position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(27,36,24,1) 0%,rgba(27,36,24,.93) 10%,rgba(27,36,24,.82) 20%,rgba(27,36,24,.68) 30%,rgba(27,36,24,.53) 40%,rgba(27,36,24,.4) 50%,rgba(27,36,24,.28) 60%,rgba(27,36,24,.18) 70%,rgba(27,36,24,.1) 80%,rgba(27,36,24,.04) 90%,rgba(27,36,24,0) 100%)}
+  #grad-topo{display:block;position:absolute;left:0;right:0;top:0;height:112px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(27,36,24,1) 0%,rgba(27,36,24,.92) 12%,rgba(27,36,24,.8) 24%,rgba(27,36,24,.64) 36%,rgba(27,36,24,.48) 48%,rgba(27,36,24,.33) 60%,rgba(27,36,24,.2) 72%,rgba(27,36,24,.1) 84%,rgba(27,36,24,.03) 94%,rgba(27,36,24,0) 100%)}
 }
 </style>
 <script>
