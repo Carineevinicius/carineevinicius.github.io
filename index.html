@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;d.classList.add("intro-pre","intro-boot");var go=function(){if(d.classList.contains("intro-go"))return;d.classList.add("intro-go");d.classList.remove("intro-boot")};
+var pronto=false,img=false,t0=Date.now();
+function tenta(){if(pronto)return;if(document.visibilityState!=="visible"&&Date.now()-t0<1500)return;var im=document.querySelector("#inicio .foto-fundo img");if(im&&!im.complete&&Date.now()-t0<3500)return;pronto=true;var vai=function(){requestAnimationFrame(function(){requestAnimationFrame(go)})};if(im&&im.decode){im.decode().then(vai,vai)}else vai()}
+document.addEventListener("visibilitychange",tenta);window.addEventListener("load",tenta);window.addEventListener("pageshow",tenta);window.addEventListener("focus",tenta);var iv=setInterval(function(){tenta();if(pronto)clearInterval(iv)},250);setTimeout(go,4500);})();
+</script>
+<style>html.intro-boot{background:#0b0e09}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Casamento Carine e Vinicius</title>
+<meta name="claude:search" content="Site de casamento ao ar livre, feito primeiro para o celular, de uma página só e com pouco texto. Início em tela cheia com foto do local (paisagem de Gramado, RS), nomes do casal, selo girando com a data, contagem regressiva, o grande dia (6 de novembro de 2027, 17h30), programação em cartões que rolam de lado, como chegar, traje esporte fino com ilustrações do que vestir, presentes por Pix e cotas de lua de mel, confirmar presença. Modo rascunho mostra só para os noivos o que ainda falta preencher. Verde-musgo, sálvia, azul-poeira e creme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Mobile primeiro. Pouco texto, foto grande, botões e menu redondos (como o Willow Creek),
+   títulos com palavra em itálico, seções numeradas (como o Emma & Daniel).
+   Foto com borda reta; só botões, chips e selo são redondos. */
+:root{
+  --musgo-escuro:#232E1C; --musgo:#3C4B31; --folha:#4D6040; --salvia:#A9B79B; --salvia-claro:#EEF1E8;
+  --azul:#9DB6C9; --azul-claro:#DCE6ED; --creme:#F8F5EE; --prata:#C6CDD1; --tinta:#1F281A;
+  --linha:rgba(60,75,49,.28);
+  --selo:var(--salvia); --alt:var(--azul-claro); --em:inherit;
+  --h1:#7C99B0; --h2:#9FB3AE; --h3:#6E8566; --h4:#3C4B31;
+  --f1a:#8FA7B8; --f1b:#B7C2B2; --f1c:#7C9170;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --ruido:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+/* Tema "fino": verde profundo, marfim e um toque de bronze, sem azul. Troque em CASAL.tema ("fino" ou "azul"). */
+html[data-tema="fino"]{
+  --musgo-escuro:#1B241C; --musgo:#2F3D2F; --folha:#55644F; --salvia:#B8C0AB; --salvia-claro:#EFEDE4;
+  --azul:#CDB98E; --azul-claro:#E6DABF; --creme:#F7F3EA; --prata:#CFC8B8; --tinta:#1D241C;
+  --linha:rgba(122,104,64,.32);
+  --selo:#D9CBA8; --alt:#E9E5D6; --em:#8A7348;
+  --h1:#AAB1A2; --h2:#8F9B87; --h3:#566548; --h4:#26301F;
+  --f1a:#BAB8A4; --f1b:#A7AE92; --f1c:#6C7A5C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--creme);color:var(--tinta);font-family:var(--sans);font-weight:300;font-size:1rem;line-height:1.65}
+body.menu-aberto{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+h2,h3{font-weight:400;text-wrap:balance}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.wrap{width:min(100% - 44px,720px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Só para os noivos: aparece no modo rascunho (CASAL.rascunho = true) ===== */
+.pend{display:inline-flex;align-items:center;gap:6px;border:1px dashed #B3541E;color:#8A3F12;background:rgba(255,238,220,.92);font:500 .6rem/1.2 var(--sans)!important;letter-spacing:.14em!important;text-transform:uppercase;padding:4px 11px;border-radius:999px;vertical-align:middle}
+.pend::before{content:"";width:6px;height:6px;border-radius:50%;background:#B3541E}
+body:not(.rascunho) .pend,body:not(.rascunho) .so-rascunho,body:not(.rascunho) .ph,body:not(.rascunho) #pend-btn,body:not(.rascunho) #pend-painel{display:none!important}
+#pend-btn{position:fixed;left:12px;bottom:12px;z-index:45;border:0;border-radius:999px;background:#8A3F12;color:#fff;font:500 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#pend-painel{position:fixed;left:12px;bottom:60px;z-index:45;width:min(330px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#FFF6EA;border:1px solid #B3541E;border-radius:16px;padding:16px 18px;box-shadow:0 12px 34px rgba(0,0,0,.25);font-size:.88rem}
+#pend-painel[hidden]{display:none!important}
+#pend-painel h4{margin:0 0 8px;font:500 .64rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8A3F12}
+#rever-abertura{display:block;width:100%;margin:0 0 10px;border:1px solid #B3541E;background:transparent;color:#8A3F12;border-radius:999px;padding:9px 12px;font:500 .64rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#pend-painel ul{margin:0;padding:0;list-style:none}
+#pend-painel li{border-top:1px solid rgba(179,84,30,.25);padding:8px 0}
+#pend-painel li:first-child{border-top:0}
+#pend-painel a{text-decoration:none;color:var(--tinta)}
+#pend-painel small{display:block;opacity:.7}
+</style>
+</head>
+<body>
+
+<!-- ================= CABEÇALHO E MENU ================= -->
+<style>
+.topo{--ta:0;position:fixed;inset:0 0 auto 0;z-index:40;border:0;background:rgba(35,46,28,var(--ta));box-shadow:0 10px 28px rgba(18,26,14,calc(.18*var(--ta)))}
+.topo .wrap{width:min(100% - 32px,1120px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.marca{font-family:var(--serif);font-size:1.75rem;font-weight:400;color:var(--creme);text-decoration:none;letter-spacing:.04em;line-height:1}
+.marca i{color:var(--azul);font-style:italic;font-weight:400;font-size:.62em;padding:0 .08em;vertical-align:-.1em}
+.topo .acoes{display:flex;align-items:center;gap:10px}
+.pilula-escura{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--musgo-escuro);color:var(--creme);text-decoration:none;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:1px solid rgba(248,245,238,.25)}
+.pilula-escura::after{content:"\2197";font-size:.85rem;letter-spacing:0}
+.btn-menu{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--creme);border:0;color:var(--musgo-escuro);cursor:pointer;padding:0}
+.btn-menu span,.btn-menu span::before,.btn-menu span::after{display:block;width:18px;height:1.5px;background:currentColor;content:"";position:relative}
+.btn-menu span::before{position:absolute;top:-6px}.btn-menu span::after{position:absolute;top:6px}
+.links-topo{display:none}
+.menu{position:fixed;inset:0;z-index:50;background:var(--musgo-escuro);color:var(--creme);display:none;flex-direction:column;padding:18px 26px 36px}
+.menu.aberto{display:flex}
+.menu-topo{display:flex;justify-content:space-between;align-items:center;min-height:46px}
+.menu button{background:none;border:1px solid rgba(248,245,238,.5);color:var(--creme);font:400 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:11px 20px;border-radius:999px;cursor:pointer}
+.menu nav{margin:auto 0;display:grid;gap:4px}
+.menu nav a{font-family:var(--serif);font-size:2.3rem;line-height:1.25;text-decoration:none;display:flex;gap:16px;align-items:baseline;border-bottom:1px solid rgba(198,205,209,.18);padding:6px 0}
+.menu nav a small{font:400 .7rem var(--sans);letter-spacing:.2em;color:var(--azul);width:1.6rem}
+.menu nav a em{font-style:italic}
+@media (min-width:960px){.btn-menu{display:none}.links-topo{display:flex;gap:26px}.links-topo a{color:var(--azul-claro);text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}.links-topo a:hover{color:#fff}.links-topo a{color:#fff;text-shadow:0 1px 10px rgba(20,28,20,.6)}}
+</style>
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Início"><span data-bind="inicialA">C</span><i>&amp;</i><span data-bind="inicialB">V</span></a>
+    <nav class="links-topo" aria-label="Seções">
+      <a href="#grande-dia">O grande dia</a><a href="#programacao">Programação</a><a href="#como-chegar">Como chegar</a><a href="#traje">Traje</a><a href="#presentes">Presentes</a>
+    </nav>
+    <div class="acoes">
+      <button class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-topo"><a class="marca" href="#inicio"><span data-bind="inicialA">C</span><i>&amp;</i><span data-bind="inicialB">V</span></a><button type="button" id="fechar-menu">Fechar</button></div>
+  <nav>
+    <a href="#grande-dia"><small>01</small><span>O grande <em>dia</em></span></a>
+    <a href="#programacao"><small>02</small><span>Programação</span></a>
+    <a href="#como-chegar"><small>03</small><span>Como <em>chegar</em></span></a>
+    <a href="#traje"><small>04</small><span>Traje</span></a>
+    <a href="#presentes"><small>05</small><span>Presentes</span></a>
+    <a href="#presenca"><small>06</small><span>Confirmar <em>presença</em></span></a>
+  </nav>
+</div>
+
+<!-- ================= INÍCIO ================= -->
+<style>
+.fotos-base{position:relative;overflow:hidden;margin:0;display:grid;place-items:center;color:var(--folha);background:linear-gradient(165deg,var(--alt),var(--salvia-claro));border:1px solid rgba(77,96,64,.25)}
+.fotos-base img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fotos-base .ph{display:grid;justify-items:center;gap:8px;text-align:center;padding:16px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.fotos-base .ph svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.1}
+.fotos-base.tem-foto{border:0}
+.fotos-base.tem-foto .ph{display:none}
+.foto-fundo{position:absolute;inset:0;z-index:-2;border:0;display:block;color:var(--creme);background:var(--g,linear-gradient(180deg,var(--h1) 0%,var(--h2) 40%,var(--h3) 72%,var(--h4) 100%))}
+.foto-fundo::after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;background-image:var(--ruido)}
+.foto-fundo.tem-foto::after{display:none}
+.foto-fundo .ph{position:absolute;top:84px;right:16px;display:flex;align-items:center;gap:8px;border:1px solid rgba(248,245,238,.5);background:rgba(35,46,28,.3);font-size:.6rem;padding:6px 12px;border-radius:999px}
+.foto-fundo .ph svg{width:14px;height:14px}
+.foto-fundo.faixa-foto .ph{top:14px}
+
+#inicio{position:relative;color:var(--creme);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--musgo)}
+#inicio .foto-fundo{background:radial-gradient(ellipse 70% 40% at 75% 24%,rgba(244,236,214,.5),transparent 70%),linear-gradient(180deg,var(--h1) 0%,var(--h2) 38%,var(--h3) 70%,var(--h4) 100%)}
+#inicio::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,40,26,.35) 0%,rgba(31,40,26,0) 32%,rgba(31,40,26,.5) 64%,rgba(31,40,26,.84) 100%)}
+.hero{padding:110px 24px 96px;width:100%;max-width:1120px;margin-inline:auto}
+.eyebrow{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--azul-claro)}
+.hero h1{margin-top:14px;font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,22vw,8.8rem);line-height:.86;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.hero h1 .nm{display:block;white-space:nowrap}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero h1 em .e{color:var(--azul);font-weight:400}
+.frase{margin-top:18px;font-weight:300;font-size:1.02rem;line-height:1.55;max-width:26ch;color:rgba(248,245,238,.92)}
+.ctas{margin-top:26px;display:flex;flex-wrap:nowrap;gap:8px}
+.ctas .pilula{padding:15px 22px;gap:7px;font-size:.62rem;letter-spacing:.14em;white-space:nowrap}
+.pilula{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;border:1px solid var(--salvia);background:var(--salvia);color:var(--musgo-escuro);text-decoration:none;font-weight:500;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);transition:background .2s,color .2s}
+.pilula::after{content:none}
+.pilula{transition:background .25s,color .25s,border-color .25s}
+@media (hover:hover){.pilula:hover,.pilula.vaz:hover{background:var(--creme);border-color:var(--creme);color:var(--musgo-escuro)}}
+.pilula.vaz{background:rgba(35,46,28,.25);border-color:rgba(248,245,238,.55);color:var(--creme)}
+.pilula.vaz::after{content:none}
+.pilula.escura{background:var(--musgo);border-color:var(--musgo);color:var(--creme)}
+@media (hover:hover){.pilula.escura:hover{background:transparent;color:var(--musgo)}}
+.pilula[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+/* selo girando, no encontro do início com o resto */
+.selo{position:relative;width:128px;height:128px;display:block;flex:none}
+.selo svg{width:100%;height:100%;display:block;overflow:visible}
+.selo .fundo{fill:var(--f,var(--selo));stroke:var(--b,none);stroke-width:1}
+.selo .gira{transform-box:fill-box;transform-origin:center;animation:gira 50s linear infinite}
+.selo.fora .gira{animation-play-state:paused}
+html.intro-go .selo .gira{animation-play-state:running}
+html.intro-go .selo.fora .gira{animation-play-state:paused}
+@keyframes gira{to{transform:rotate(360deg)}}
+.selo text{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;fill:var(--t,var(--musgo-escuro));font-weight:500}
+.selo .ini.mini{font-size:24px;font-weight:400;font-style:italic}
+.selo .ini{font-family:var(--serif);font-size:34px;letter-spacing:.02em;text-transform:none;font-weight:500}
+.selo.claro{--f:transparent;--t:var(--azul-claro);--b:rgba(198,205,209,.4)}
+.selo.claro .ini{fill:var(--creme)}
+
+/* contagem */
+.faltam{position:relative;background:var(--creme);padding:92px 0 56px;text-align:center}
+.mono{text-align:center;color:var(--musgo-escuro)}
+.mono .ini{font-family:var(--serif);font-weight:400;font-size:4.8rem;line-height:1;letter-spacing:.04em}
+.mono .ini i{font-style:italic;color:#A8864F;font-size:.72em;padding:0 .06em;vertical-align:-.04em}
+.mono .lin{display:block;width:56px;height:1px;background:#A8864F;margin:16px auto 14px}
+.mono .dt{font:500 .64rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--folha);padding-left:.32em}
+.mono.claro{color:var(--creme)}
+.mono.claro .ini i{color:var(--azul)}
+.mono.claro .lin{background:var(--azul)}
+.mono.claro .dt{color:var(--azul-claro)}
+.faltam .mono{margin-bottom:49px}
+.mono .lin{transform-origin:center}
+.mono.rev .ini{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mono.rev .lin{transform:scaleX(0);transition:transform .9s ease .5s}
+.mono.rev .dt{opacity:0;transition:opacity .9s ease .9s}
+.mono.rev.vem .ini{opacity:1;transform:none}
+.mono.rev.vem .lin{transform:none}
+.mono.rev.vem .dt{opacity:1}
+.faltam .rot{display:block}
+.contagem{margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);max-width:360px}
+.contagem div{border-left:1px solid var(--linha)}
+.contagem div:first-child{border-left:0}
+.contagem b{display:block;font-family:var(--serif);font-weight:400;font-size:2.7rem;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:var(--musgo)}
+.contagem span{display:block;margin-top:6px;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--folha);font-weight:500}
+.faltam .quando{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.25;color:var(--folha)}
+</style>
+<section id="inicio" aria-label="Início">
+  <figure class="fotos-base foto-fundo" data-foto="capa" data-rotulo="Foto do local"></figure>
+  <div class="hero">
+    <h1><span class="nm" data-bind="noiva">Carine</span><span class="nm"><em><span class="e">&amp;</span> <span data-bind="noivo">Vinicius</span></em></span></h1>
+    <p class="frase" data-bind="fraseAbertura">Um dia ao ar livre, cercados de quem a gente ama.</p>
+    <div class="ctas">
+      <a class="pilula" href="#presenca">Confirmar presença</a>
+      <a class="pilula vaz" href="#presentes">Presentes</a>
+    </div>
+  </div>
+</section>
+<section class="faltam" aria-label="Contagem regressiva">
+  <div class="mono" id="selo-topo"></div>
+  <p class="rot">Faltam</p>
+  <div class="contagem" id="contagem" role="timer" aria-label="Contagem regressiva para o casamento">
+    <div><b id="c-dias">--</b><span>dias</span></div>
+    <div><b id="c-horas">--</b><span>horas</span></div>
+    <div><b id="c-min">--</b><span>min</span></div>
+    <div><b id="c-seg">--</b><span>seg</span></div>
+  </div>
+  <p class="quando" id="quando"><span class="pend">data</span></p>
+</section>
+
+<!-- ================= BASE DAS SEÇÕES ================= -->
+<style>
+section.bloco{padding:88px 0}
+.eb{display:flex;align-items:baseline;gap:10px;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--folha)}
+.eb b{font-family:var(--serif);font-weight:400;font-size:1.2rem;letter-spacing:.06em;color:var(--folha)}
+.eb::after{content:"";flex:1;height:1px;background:var(--linha);align-self:center}
+.bloco h2{margin-top:16px;font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,11vw,4rem);line-height:1;letter-spacing:-.01em}
+.bloco h2 em{font-style:italic;font-weight:300;color:var(--em)}
+.leg{margin-top:14px;max-width:38ch}
+.rot{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--folha)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--folha);border-radius:999px;padding:8px 16px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--musgo)}
+</style>
+
+<!-- ================= 01 O GRANDE DIA ================= -->
+<style>
+#grande-dia{background:var(--creme);padding-top:20px}
+.foto-casal{margin-top:30px;aspect-ratio:4/5;width:100%}
+.fotos-base.foto-casal{border:0}
+.infos{margin-top:30px;border-top:1px solid var(--linha)}
+.info{padding:16px 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:5.5rem 1fr;gap:12px;align-items:baseline}
+.info strong{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.2}
+.info em{display:block;font-style:normal;font-size:.92rem;opacity:.8}
+</style>
+<section id="grande-dia" class="bloco" aria-labelledby="t-dia">
+  <div class="wrap duas">
+    <p class="eb"><b>01</b>O grande dia</p>
+    <h2 id="t-dia">Guarde na <em>agenda</em></h2>
+    <figure class="fotos-base foto-casal" data-foto="dia1" data-rotulo="Foto do casal"></figure>
+    <div class="infos">
+      <div class="info"><span class="rot">Data</span><div id="d-data"><span class="pend">data</span></div></div>
+      <div class="info"><span class="rot">Horário</span><div id="d-hora"><span class="pend">horário</span></div></div>
+      <div class="info"><span class="rot">Local</span><div id="d-local"><span class="pend">local</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAIXA DE FOTO 1 ================= -->
+<style>
+.faixa{position:relative;min-height:min(80vh,580px);display:grid;place-items:center;text-align:center;color:var(--creme);overflow:hidden;isolation:isolate;padding:60px 28px}
+.faixa::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(31,40,26,.38)}
+.faixa p{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2rem,8.4vw,3.2rem);line-height:1.15;max-width:15ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+</style>
+
+
+<!-- ================= 02 PROGRAMAÇÃO ================= -->
+<style>
+#programacao{background:var(--salvia-claro)}
+.setas{display:none;gap:10px;margin-top:22px}
+@media (min-width:960px) and (pointer:fine){.setas.rola{display:flex}}
+.trilho{cursor:grab}
+.trilho.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.seta{width:46px;height:46px;border-radius:50%;border:1px solid var(--folha);background:transparent;color:var(--musgo);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;padding:0;font-family:var(--sans)}
+.seta:hover{background:var(--musgo);color:var(--creme)}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:26px -22px 0;padding:4px 22px 18px;scroll-padding-left:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{display:none}
+.cartao{flex:0 0 min(76%,290px);scroll-snap-align:start;background:var(--creme);border:1px solid var(--linha);padding:26px 24px 28px;min-height:270px;display:flex;flex-direction:column}
+.cartao .num{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--folha);line-height:1}
+.cartao .hora{margin-top:auto;font-family:var(--serif);font-size:2.9rem;line-height:1;color:var(--musgo);font-variant-numeric:lining-nums}
+.cartao h3{margin-top:10px;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.cartao p{margin-top:8px;font-size:.92rem;line-height:1.5;opacity:.85}
+.cartao.sal{background:var(--alt)}
+</style>
+<section id="programacao" class="bloco" aria-labelledby="t-prog">
+  <div class="wrap">
+    <p class="eb"><b>02</b>Programação</p>
+    <h2 id="t-prog">Do primeiro olhar à <em>última dança</em></h2>
+    <div class="setas"><button class="seta" type="button" id="prog-ant" aria-label="Anterior">&larr;</button><button class="seta" type="button" id="prog-prox" aria-label="Próximo">&rarr;</button></div>
+    <div class="trilho" id="trilho-prog" tabindex="0" aria-label="Etapas do dia"></div>
+  </div>
+</section>
+
+<!-- ================= 03 COMO CHEGAR ================= -->
+<style>
+#como-chegar{background:var(--creme)}
+.foto-local{margin-top:30px;aspect-ratio:4/3;width:100%}
+.endereco-bloco{margin-top:28px}
+.endereco{margin-top:6px;font-family:var(--serif);font-size:1.8rem;line-height:1.2}
+.endereco-bloco .pilula{margin-top:20px}
+.dicas{margin-top:30px;border-top:1px solid var(--linha)}
+.dica{padding:14px 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:9.2rem 1fr;gap:12px;align-items:baseline}
+.dica b{font-weight:500;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--folha)}
+.dica span{font-size:.95rem}
+.dica:last-child{border-bottom:0}
+</style>
+<section id="como-chegar" class="bloco" aria-labelledby="t-chegar">
+  <div class="wrap">
+    <p class="eb"><b>03</b>Como chegar</p>
+    <h2 id="t-chegar">Para não errar o <em>caminho</em></h2>
+  </div>
+  <div class="faixa faixa-limpa faixa-local" aria-label="Foto do local">
+    <figure class="fotos-base foto-fundo faixa-foto" data-foto="faixa1" data-rotulo="Foto do local"></figure>
+    <div class="wrap chegar-info">
+      <div class="endereco-bloco">
+        <span class="rot">Endereço</span>
+        <div class="endereco" id="endereco-bloco"><span class="pend">endereço</span></div>
+        <a class="pilula claro" id="btn-mapa" href="#como-chegar" target="_blank" rel="noopener">Abrir no Maps</a>
+        <span class="pend" id="pend-mapa" hidden>link do mapa</span>
+      </div>
+      <div class="dicas" id="lista-dicas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 TRAJE ================= -->
+<style>
+#traje{background:var(--alt)}
+.traje-estilo{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(2.2rem,9vw,3rem);line-height:1.05}
+.traje-obs{margin-top:12px;max-width:36ch}
+.looks{margin-top:44px;display:grid;gap:40px}
+.look-grade{margin-top:6px;display:grid;grid-template-columns:1fr}
+.look{padding:13px 0;border-bottom:1px solid var(--linha);text-align:left}
+.look span{display:block;font-family:var(--serif);font-size:1.18rem;line-height:1.25;color:var(--musgo)}
+.painel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1),opacity .4s ease}
+.painel.aberto{grid-template-rows:1fr;opacity:1}
+.painel-in{overflow:hidden;min-height:0}
+.painel .looks{margin-top:0}
+.painel-in{padding-top:0;transition:padding .5s cubic-bezier(.4,0,.2,1)}
+.painel.aberto .painel-in{padding-top:38px}
+@media(prefers-reduced-motion:reduce){.painel,.painel-in{transition:none}}
+.traje-bloco{margin-top:30px}
+.traje-bloco:first-of-type{margin-top:28px}
+.traje-bloco .btn-dicas{margin-top:0}
+.btn-dicas{margin-top:28px;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border-radius:999px;border:1px solid var(--musgo);background:transparent;color:var(--musgo);font:500 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-align:left;transition:background .25s,color .25s}
+.btn-dicas:hover{background:var(--musgo);color:var(--creme)}
+.btn-dicas i{position:relative;flex:none;width:11px;height:11px}
+.btn-dicas i::before,.btn-dicas i::after{content:"";position:absolute;left:0;top:5px;width:11px;height:1px;background:currentColor;transition:transform .25s}
+.btn-dicas i::after{transform:rotate(90deg)}
+.btn-dicas[aria-expanded=true] i::after{transform:rotate(0)}
+.evitar-grade{margin-top:0}
+.evitar .chips{margin-top:14px}
+.paleta-rotulo{margin:34px 0 12px}
+.paleta{display:grid;border:1px solid var(--linha);background:var(--creme)}
+.paleta figure{margin:0;border-left:1px solid var(--linha)}
+.paleta figure:first-child{border-left:0}
+.paleta i{display:block;height:84px}
+.paleta figcaption{padding:8px 2px;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;text-align:center}
+</style>
+<section id="traje" class="bloco" aria-labelledby="t-traje">
+  <div class="wrap">
+    <p class="eb"><b>04</b>Traje</p>
+    <h2 id="t-traje">O que <em>vestir</em></h2>
+    <p class="traje-estilo" id="traje-estilo"><span class="pend">estilo</span></p>
+    <p class="traje-obs" id="traje-obs"></p>
+    <div class="traje-bloco">
+      <button type="button" class="btn-dicas" id="btn-dicas" aria-expanded="false" aria-controls="looks-wrap"><span>Não sabe o que vestir? Veja algumas ideias</span><i aria-hidden="true"></i></button>
+      <div id="looks-wrap" class="painel" inert>
+        <div class="painel-in"><div class="looks" id="looks">
+          <div class="look-grupo"><p class="rot">Para eles</p><div class="look-grade" id="look-eles"></div></div>
+          <div class="look-grupo"><p class="rot">Para elas</p><div class="look-grade" id="look-elas"></div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="traje-bloco">
+      <button type="button" class="btn-dicas" id="btn-evitar" aria-expanded="false" aria-controls="evitar-wrap"><span>O que deve evitar</span><i aria-hidden="true"></i></button>
+      <div id="evitar-wrap" class="painel" inert><div class="painel-in"><div class="look-grade evitar-grade" id="traje-chips"></div></div></div>
+    </div>
+    <div id="bloco-paleta">
+      <p class="rot paleta-rotulo">As cores do nosso dia</p>
+      <div class="paleta" id="paleta"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" aria-label="Confirmar presença e presentes">
+  <style>
+  .fecho{background:var(--creme);padding:64px 0 72px;text-align:center}
+  .fecho .acoes{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px;width:min(100% - 44px,720px);margin-inline:auto}
+  .fecho .pilula{padding:17px 26px;font-size:.64rem;letter-spacing:.16em;white-space:nowrap;background:var(--musgo-escuro);border-color:var(--musgo-escuro);color:var(--creme)}
+  .fecho .pilula:hover{background:var(--musgo)}
+  .fecho .pilula.vaz{background:transparent;color:var(--musgo-escuro);border-color:rgba(35,46,28,.45)}
+  .fecho .pilula.vaz:hover{background:var(--musgo-escuro);color:var(--creme)}
+  @media (max-width:420px){.fecho .pilula{padding:17px 18px;font-size:.6rem;letter-spacing:.14em}.fecho .acoes{gap:10px}}
+  @media (min-width:960px){.fecho{padding:96px 0 104px}.fecho .pilula{padding:18px 34px;font-size:.68rem;letter-spacing:.18em}}
+  body.pg-presentes .fecho,body.pg-presenca .fecho,body.pg-presentes #presentes-fim{display:none}
+  body:not(.pg-presentes) #presentes{display:none}
+  </style>
+  <div class="acoes">
+    <a class="pilula" href="#presenca">Confirmar presença</a>
+    <a class="pilula vaz" href="#presentes">Presentes</a>
+  </div>
+</section>
+
+<!-- ================= 05 PRESENTES ================= -->
+<style>
+#presentes{background:var(--creme)}
+.foto-pres{margin-top:30px;aspect-ratio:4/3;width:100%}
+#presentes .trilho .cartao{min-height:228px;background:#FBF8F0;border:1px solid var(--linha);padding:26px 24px 24px;position:relative;transition:border-color .3s}
+#presentes .trilho .cartao.sal{background:#FBF8F0}
+#presentes .trilho .cartao::before{content:"";position:absolute;left:24px;top:0;width:28px;height:2px;background:#A8864F}
+#presentes .trilho .cartao:hover{border-color:#A8864F}
+#presentes .cartao .num{font-size:1.15rem;color:#A8864F;letter-spacing:.04em}
+#presentes .cartao h3{margin-top:14px;font-size:1.65rem;font-weight:400}
+#presentes .cartao .valor{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);display:flex;align-items:baseline;gap:7px;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;color:var(--musgo-escuro);font-variant-numeric:lining-nums}
+#presentes .cartao .valor small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;font-weight:500;color:#A8864F;text-transform:uppercase}
+#presentes .cartao{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#presentes .cartao:focus-visible{outline:2px solid #A8864F;outline-offset:3px}
+#presentes .cartao .rod{margin-top:auto;padding-top:18px;border-top:1px solid var(--linha);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#presentes .cartao .rod .valor{margin:0;padding:0;border:0}
+#presentes .cartao .valor.livre{font-style:italic;font-size:1.55rem;color:var(--folha)}
+#presentes .cartao .ir{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:#A8864F;white-space:nowrap;transition:transform .3s}
+#presentes .cartao:hover .ir{transform:translateX(3px)}
+#presentes .cartao p{margin-top:10px;font-size:.88rem;opacity:.75}
+dialog.modal{width:min(100%,460px);max-width:100%;margin:auto;border:0;padding:0;background:#FBF8F0;color:var(--musgo-escuro);box-shadow:0 30px 80px rgba(10,16,8,.35);overflow:visible}
+dialog.modal::backdrop{background:rgba(20,28,18,.58)}
+dialog.modal[open]{animation:modalEntra .4s cubic-bezier(.2,.7,.2,1)}
+dialog.modal[open]::backdrop{animation:fundoEntra .4s ease}
+@keyframes modalEntra{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes fundoEntra{from{opacity:0}to{opacity:1}}
+@media (max-width:600px){dialog.modal{margin:auto 0 0}}
+.modal-in{position:relative;padding:40px 30px 32px;text-align:center;display:grid;gap:12px;justify-items:center}
+.modal-in::before{content:"";position:absolute;left:50%;top:0;width:34px;height:2px;margin-left:-17px;background:#A8864F}
+.modal-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:transparent;color:var(--musgo);cursor:pointer;font-size:1.5rem;line-height:1}
+.modal small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:#A8864F}
+.modal h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.modal .m-valor{font-family:var(--serif);font-size:1.5rem;color:var(--folha)}
+.modal .m-valor.livre{font-style:italic}
+.modal hr{width:100%;border:0;border-top:1px solid var(--linha);margin:10px 0 4px}
+.modal code{font-family:var(--serif);font-size:1.45rem;overflow-wrap:anywhere;line-height:1.25}
+.modal .m-fav{font-size:.86rem;opacity:.75}
+.modal .m-nota{font-size:.82rem;opacity:.65;margin-top:2px}
+.modal .pilula{margin-top:8px}
+@media(prefers-reduced-motion:reduce){dialog.modal[open],dialog.modal[open]::backdrop{animation:none}}
+.nota-ex{margin-top:20px}
+.voltar{display:none;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:#A8864F;text-decoration:none;margin-bottom:34px;padding:6px 0}
+.voltar:hover{color:var(--musgo)}
+body.pg-presentes #inicio,body.pg-presentes .faltam,body.pg-presentes #grande-dia,body.pg-presentes #programacao,body.pg-presentes #como-chegar,body.pg-presentes #traje,body.pg-presentes #presenca,
+body.pg-presenca #inicio,body.pg-presenca .faltam,body.pg-presenca #grande-dia,body.pg-presenca #programacao,body.pg-presenca #como-chegar,body.pg-presenca #traje,body.pg-presenca #presentes{display:none}
+body.pg-presentes .voltar,body.pg-presenca .voltar{display:inline-block}
+#veu{position:fixed;inset:0;z-index:90;background:#F5F1E8;opacity:0;pointer-events:none;transition:opacity .7s cubic-bezier(.4,0,.2,1);will-change:opacity}
+#veu.on{opacity:1;pointer-events:auto}
+#veu.sai{transition-duration:1.3s}
+body.volta #inicio *{animation:none!important}
+body.volta #inicio .foto-fundo img{animation:none!important}
+@keyframes esmaece{from{opacity:0}to{opacity:1}}
+@keyframes paginaEntra{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+body.pg-presentes .topo,body.pg-presenca .topo{background:rgba(35,46,28,1)}
+/* páginas internas no celular: cabem na tela, sem rolagem */
+@media (max-width:959px){
+  body.pg-presentes #presentes,body.pg-presenca #presenca{box-sizing:border-box;height:100vh;height:100svh;min-height:0;padding-top:84px;padding-bottom:22px;display:flex;flex-direction:column;overflow:hidden}
+  body.pg-presentes #presentes>.wrap,body.pg-presenca #presenca>.wrap{width:min(100% - 44px,720px)}
+  body.pg-presentes #presentes .voltar{margin-bottom:14px;padding:2px 0}
+  body.pg-presentes #presentes .duas{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}
+  body.pg-presentes #presentes .eb{margin:0 0 10px}
+  body.pg-presentes #presentes h2{font-size:clamp(1.7rem,7.4vw,2.2rem);margin:0}
+  body.pg-presentes #presentes .leg{margin:10px 0 0;font-size:.92rem;line-height:1.5}
+  body.pg-presentes #presentes .foto-pres{flex:1 1 0;min-height:64px;margin:16px 0 0;aspect-ratio:auto}
+  body.pg-presentes #presentes .nota-ex{margin:12px 0 0}
+  body.pg-presentes #presentes .trilho{flex:none;margin-top:14px;padding-bottom:4px}
+  body.pg-presentes #presentes .trilho .cartao{min-height:196px;padding:22px 22px 20px}
+  body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+body.pg-presenca #presenca .voltar{align-self:flex-start}
+  body.pg-presenca #presenca .voltar{margin-bottom:18px}
+  body.pg-presenca #presenca .rodape{margin-top:auto}
+}
+@media (min-width:960px){
+  body.pg-presentes #presentes{padding-top:calc(68px + 56px);min-height:100vh}
+  body.pg-presenca #presenca{padding-top:calc(68px + 56px);min-height:100vh}
+}
+</style>
+<section id="presentes" class="bloco" aria-labelledby="t-pres">
+  <div class="wrap"><a class="voltar" href="#inicio">&larr; Voltar</a></div>
+  <div class="wrap duas">
+    <h2 id="t-pres">Sua presença é o nosso <em>melhor presente</em></h2>
+    <p class="leg" id="pres-msg">Se quiser nos presentear, escolha uma cota da lua de mel ou contribua com o valor que preferir.</p>
+    <figure class="fotos-base foto-pres" data-foto="luadelmel" data-rotulo="Foto da lua de mel"></figure>
+    <p class="nota-ex" id="nota-exemplo" hidden><span class="pend">cotas de exemplo</span></p>
+    <div class="trilho" id="trilho-cotas" tabindex="0" aria-label="Cotas da lua de mel"></div>
+    <dialog class="modal" id="modal-pix" aria-labelledby="m-titulo">
+      <div class="modal-in">
+        <button type="button" class="modal-x" id="m-fechar" aria-label="Fechar">&times;</button>
+        <small>Presente</small>
+        <h3 id="m-titulo"></h3>
+        <div class="m-valor" id="m-valor"></div>
+        <hr>
+        <small>Chave Pix</small>
+        <div id="m-chave"></div>
+        <p class="m-fav" id="m-fav" hidden></p>
+        <p class="m-nota">É só abrir o app do seu banco e fazer o Pix.</p>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<!-- ================= 06 CONFIRMAR PRESENÇA + RODAPÉ ================= -->
+<style>
+#presenca{background:var(--musgo);color:var(--creme);padding-bottom:0}
+#presenca h2 em{color:var(--azul-claro)}
+#presenca .leg{color:var(--azul-claro)}
+#presenca .voltar{color:var(--azul)}
+#presenca .voltar:hover{color:#fff}
+.rodape{margin-top:72px;padding:44px 0 34px;border-top:1px solid rgba(198,205,209,.25);text-align:center}
+.rodape .mono{margin:0 auto 26px}
+.rodape .nomes{font-family:var(--serif);font-size:2.4rem;line-height:1.1}
+.rodape .nomes i{color:var(--azul);font-weight:400}
+.rodape .hash{margin-top:6px;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--azul);font-weight:500}
+.rodape .fim{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--azul-claro)}
+.topo-link{display:inline-block;margin-top:20px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--creme);border-bottom:1px solid currentColor}
+</style>
+<section id="presenca" class="bloco" aria-labelledby="t-rsvp">
+  <div class="wrap">
+    <a class="voltar" href="#inicio">&larr; Voltar</a>
+    <div class="rsvp-grade">
+      <h2 id="t-rsvp">Você <em>vem?</em></h2>
+      <p class="leg">Guardamos um lugar para você.</p>
+      <div class="rsvp-acao" id="rsvp-caixa"></div>
+    </div>
+    <footer class="rodape">
+      <div class="mono claro" id="selo-rodape"></div>
+      <p class="nomes"><span data-bind="noiva">Carine</span> <i>&amp;</i> <span data-bind="noivo">Vinicius</span></p>
+      <p class="hash" id="hashtag" hidden></p>
+      <p class="fim" data-bind="rodapeData">Obrigado por fazer parte da nossa história.</p>
+    </footer>
+  </div>
+</section>
+
+<button id="pend-btn" type="button" aria-expanded="false" aria-controls="pend-painel">Pendências</button>
+<div id="pend-painel" hidden><h4>Só você vê isto (modo rascunho)</h4><button id="rever-abertura" type="button">▶ Rever a abertura</button><ul id="pend-lista"></ul></div>
+
+<style>
+/* ===== Desktop (a partir de 960px): coluna larga, fotos ao lado do texto, cartões em linha ===== */
+@media (min-width:960px){
+  :root{--larg:min(100% - 112px,1120px)}
+  .wrap,.topo .wrap{width:var(--larg)}
+  body{font-size:1.05rem}
+  .hero{width:var(--larg);max-width:none;padding:150px 0 120px}
+  .hero h1{font-size:clamp(5rem,8vw,8rem);line-height:.88}
+  .frase{font-size:1.15rem;max-width:30ch}
+  .ctas{gap:12px;margin-top:30px}
+  .ctas .pilula{padding:16px 28px;font-size:.68rem;letter-spacing:.18em;gap:10px}
+  .faltam{padding:100px 0 72px}
+  .mono .ini{font-size:6rem}
+  .faltam .mono{margin-bottom:65px}
+  .contagem{max-width:480px}
+  .contagem b{font-size:3.4rem}
+  .faltam .quando{font-size:1.7rem}
+  section.bloco{padding:110px 0}
+  #grande-dia{padding-top:40px}
+  .bloco h2{font-size:clamp(3rem,4.6vw,4.6rem)}
+  .eb{font-size:.72rem}
+  .leg{max-width:44ch}
+
+  /* foto de um lado, texto do outro */
+  .duas{display:grid;grid-template-columns:5fr 6fr;column-gap:88px;align-items:start}
+  .duas > figure{grid-column:1;margin:0;aspect-ratio:4/5;width:100%}
+  .duas > :not(figure){grid-column:2}
+  #grande-dia .duas{grid-template-rows:1fr auto auto auto 1fr}
+  #grande-dia .duas > figure{grid-row:1/6}
+  #grande-dia .duas > .eb{grid-row:2}
+  #grande-dia .duas > h2{grid-row:3}
+  #grande-dia .duas > .infos{grid-row:4;margin-top:34px}
+  #como-chegar .duas{grid-template-rows:1fr auto auto auto auto 1fr}
+  #como-chegar .duas > figure{grid-row:1/7;aspect-ratio:1/1}
+  #como-chegar .duas > .eb{grid-row:2}
+  #como-chegar .duas > h2{grid-row:3}
+  #como-chegar .duas > .endereco-bloco{grid-row:4;margin-top:30px}
+  #como-chegar .duas > .dicas{grid-row:5}
+  #presentes .duas{grid-template-rows:1fr auto auto auto 1fr auto auto auto}
+  #presentes .duas > figure{grid-row:1/6}
+  #presentes .duas > .eb{grid-row:2}
+  #presentes .duas > h2{grid-row:3}
+  #presentes .duas > .leg{grid-row:4}
+  #presentes .duas > .nota-ex,#presentes .duas > .trilho,#presentes .duas > .pix{grid-column:1/-1}
+  #presentes .duas > .nota-ex{grid-row:6;margin-top:56px}
+  #presentes .duas > .trilho{grid-row:7}
+  #presentes .duas > .pix{grid-row:8;max-width:560px}
+
+  /* cartões em linha, sem rolagem */
+  .trilho{flex-wrap:nowrap;overflow:visible;margin-inline:0;padding-inline:0;gap:18px}
+  .cartao{flex:1 1 0;min-height:290px}
+  #presentes .trilho .cartao{min-height:230px}
+
+  /* traje: eles e elas lado a lado */
+  .looks{grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}
+  .look span{font-size:1.3rem}
+  .evitar-grade{grid-template-columns:1fr 1fr;column-gap:72px}
+  .paleta i{height:110px}
+
+  .faixa{min-height:520px}
+  .faixa p{font-size:clamp(2.6rem,4.4vw,4.2rem);max-width:20ch}
+  .rodape{margin-top:90px}
+}
+</style>
+
+<style>
+/* ===== Respiro: mais espaço entre as coisas e elementos um pouco maiores ===== */
+body{font-size:1.06rem;line-height:1.75}
+@media (max-width:959px){.wrap{width:min(100% - 52px,720px)}.trilho{margin-inline:-26px;padding-inline:26px;scroll-padding-left:26px}}
+section.bloco{padding:112px 0}
+#grande-dia{padding-top:40px}
+.bloco h2{margin-top:24px;line-height:1.04}
+.leg{margin-top:22px;line-height:1.75}
+.foto-casal,.foto-local,.foto-pres{margin-top:44px}
+.infos{margin-top:44px}
+.info{padding:22px 0;gap:16px}
+.endereco-bloco{margin-top:40px}
+.endereco-bloco .pilula{margin-top:26px}
+.dicas{margin-top:40px}
+.dica{padding:20px 0}
+.chips{gap:12px;margin-top:30px}
+.chip{padding:10px 20px}
+.traje-estilo{margin-top:32px}
+.traje-obs{margin-top:18px}
+.paleta-rotulo{margin:44px 0 16px}
+.trilho{gap:18px;margin-top:36px;padding-bottom:24px}
+.cartao{padding:32px 28px 34px;min-height:320px}
+.cartao h3{margin-top:14px}
+.cartao p{margin-top:12px;line-height:1.6}
+#presentes .trilho .cartao{min-height:250px}
+.pix{margin-top:28px;padding:34px 30px;gap:14px}
+.rsvp{margin-top:34px}
+.rodape{margin-top:96px;padding:56px 0 44px}
+.faltam{padding:104px 0 80px}
+.faltam .quando{margin-top:30px}
+.hero{padding-bottom:110px}
+.frase{margin-top:26px;line-height:1.65}
+.ctas{margin-top:36px}
+.setas{margin-top:30px}
+.faixa{padding:80px 32px}
+@media (min-width:960px){
+  :root{--larg:min(100% - 160px,1180px)}
+  body{font-size:1.12rem}
+  .topo .wrap{min-height:88px}
+  section.bloco{padding:176px 0}
+  #grande-dia{padding-top:64px}
+  .hero{padding:170px 0 150px}
+  .bloco h2{margin-top:30px;font-size:clamp(3.4rem,5vw,5.2rem)}
+  .leg{margin-top:28px}
+  .duas{column-gap:128px}
+  .infos{margin-top:48px}
+  .info{padding:26px 0}
+  .trilho{gap:26px;margin-top:56px;padding-bottom:0}
+  .cartao{padding:40px 34px 42px;min-height:380px}
+  .cartao .hora{font-size:3.4rem}
+  .cartao h3{font-size:2rem}
+  #presentes .trilho .cartao{min-height:280px}
+  #presentes .duas > .nota-ex{margin-top:80px}
+  .pix{max-width:620px}
+  .faixa{min-height:640px}
+  .faltam{padding:130px 0 100px}
+  .rodape{margin-top:130px}
+  .eb{font-size:.74rem}
+  .endereco{font-size:2.2rem}
+}
+</style>
+<style>
+/* botões do início: os dois transparentes; no hover/toque preenchem */
+.ctas .pilula,.ctas .pilula.vaz{background:transparent;border-color:rgba(248,245,238,.6);color:var(--creme)}
+.ctas .pilula:active,.ctas .pilula:focus-visible{background:var(--creme);border-color:var(--creme);color:var(--musgo-escuro)}
+@media (hover:hover){.ctas .pilula:hover,.ctas .pilula.vaz:hover{background:var(--creme);border-color:var(--creme);color:var(--musgo-escuro)}}
+.hero h1{margin-top:0}
+/* abertura: só a foto, amanhecendo; depois os nomes surgem */
+#inicio::after{content:"";position:absolute;inset:0;z-index:-1;background:#0b0e09;pointer-events:none;opacity:0}
+html.intro-pre #inicio::after{opacity:.94}
+html.intro-go.intro-pre #inicio::after{opacity:0;transition:opacity 5.4s cubic-bezier(.4,0,.2,1) .2s}
+#inicio .foto-fundo img{object-position:50% 50%;will-change:transform;backface-visibility:hidden}
+#inicio::after{will-change:opacity}
+html.intro-go #inicio .foto-fundo img{animation:zoomLento 14s ease-out both}
+html.intro-go .hero h1 .nm:nth-child(1){animation:surge 1.8s ease-out 2.6s backwards}
+html.intro-go .hero h1 .nm:nth-child(2){animation:surge 1.8s ease-out 3.3s backwards}
+html.intro-go .hero .frase{animation:surge 1.6s ease-out 4.1s backwards}
+html.intro-go .hero .ctas{animation:surge 1.6s ease-out 4.7s backwards}
+html.intro-go .topo{animation:surgeSimples 1.6s ease-out 2.6s backwards}
+html.intro-pre:not(.intro-go) .hero h1 .nm,html.intro-pre:not(.intro-go) .hero .frase,html.intro-pre:not(.intro-go) .hero .ctas,html.intro-pre:not(.intro-go) .topo
+@keyframes amanhecer{from{opacity:.94}to{opacity:0}}
+@keyframes zoomLento{from{transform:scale3d(1.12,1.12,1)}to{transform:scale3d(1,1,1)}}
+@keyframes surge{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes surgeSimples{from{opacity:0}to{opacity:1}}
+</style>
+<style>
+@media (max-width:959px){#como-chegar .foto-local{width:calc(100% + 52px);margin-inline:-26px;aspect-ratio:3/2;border:0}}
+</style>
+<style>
+@media (pointer:fine){.trilho{scroll-snap-type:none}}
+/* ===== Harmonia: um só ritmo de espaços em todo o site ===== */
+:root{--sec:68px;--eb:3px;--gap-t:40px;--gap-b:48px;--gap-s:20px}
+@media (min-width:960px){:root{--sec:112px;--gap-t:52px;--gap-b:64px;--gap-s:24px}}
+section.bloco{padding:calc(var(--sec) - var(--eb)) 0 var(--sec)}
+.eb{line-height:1}
+#como-chegar{padding-bottom:0}
+#presenca{padding-bottom:0}
+.faltam{padding-bottom:56px}
+.bloco h2{margin-top:22px}
+.foto-casal,.foto-local,.foto-pres{margin-top:var(--gap-t)}
+.infos,.endereco-bloco,.dicas,.looks,.evitar{margin-top:var(--gap-b)}
+.looks{gap:var(--gap-b)}
+.leg,.traje-estilo{margin-top:var(--gap-s)}
+.traje-obs{margin-top:14px}
+.setas{margin-top:var(--gap-t)}
+.trilho{margin-top:var(--gap-t);padding-bottom:0}
+@media (min-width:960px) and (pointer:fine){.setas.rola + .trilho{margin-top:var(--gap-s)}}
+.nota-ex{margin-top:var(--gap-b)}
+.nota-ex + .trilho{margin-top:var(--gap-s)}
+.pix{margin-top:var(--gap-b)}
+#rsvp-caixa{margin-top:var(--gap-b)}
+.rodape{margin-top:var(--sec)}
+@media (min-width:960px){
+  .bloco h2{margin-top:26px}
+  .duas .foto-casal,.duas .foto-local,.duas .foto-pres{margin-top:0}
+  #grande-dia .duas > .infos{margin-top:var(--gap-b)}
+  #como-chegar .duas > .endereco-bloco{margin-top:var(--gap-b)}
+  #como-chegar .duas > .dicas{margin-top:var(--gap-b)}
+  #presentes .duas > .nota-ex{margin-top:var(--gap-b)}
+  #presentes .duas > .trilho{margin-top:var(--gap-s)}
+  #presentes .duas > .pix{margin-top:var(--gap-b)}
+  #programacao .trilho{margin-top:var(--gap-t)}
+  .looks{gap:72px}
+}
+
+/* Como chegar: foto em faixa com as informações por cima */
+.faixa-local{margin-top:var(--gap-t);padding:0 0 var(--gap-t);min-height:660px;place-items:end stretch;text-align:left;color:var(--creme)}
+.faixa-local::before{background:linear-gradient(180deg,rgba(18,26,16,.0) 0%,rgba(18,26,16,.28) 38%,rgba(18,26,16,.86) 100%)}
+.faixa-local .foto-fundo img{object-position:50% 78%}
+.faixa-local .chegar-info{position:relative;justify-self:center}
+.faixa-local .endereco-bloco,.faixa-local .dicas{margin-top:0}
+.faixa-local .dicas{margin-top:var(--gap-b);border-top-color:rgba(247,243,234,.3)}
+.faixa-local .dica{border-bottom-color:rgba(247,243,234,.3)}
+.faixa-local .rot,.faixa-local .dica b{color:rgba(247,243,234,.72)}
+.faixa-local .endereco,.faixa-local .dica span{color:var(--creme);text-shadow:0 1px 16px rgba(0,0,0,.35)}
+.pilula.claro{background:var(--creme);border-color:var(--creme);color:var(--musgo-escuro)}
+@media (min-width:960px){
+  .faixa-local{min-height:600px}
+  .faixa-local .foto-fundo img{object-position:50% 70%}
+  .faixa-local .chegar-info{display:grid;grid-template-columns:5fr 6fr;column-gap:128px;align-items:end}
+  .faixa-local .dicas{margin-top:0}
+}
+/* Desktop: texto alinhado ao topo da foto (mesmo começo em todas as seções) */
+@media (min-width:960px){
+  #grande-dia .duas{grid-template-rows:0 auto auto auto 1fr}
+  #presentes .duas{grid-template-rows:0 auto auto auto 1fr auto auto auto}
+}
+.faltam{padding-bottom:0}
+.faltam{padding-top:45px}
+@media (min-width:960px){.faltam{padding-top:57px}}
+#grande-dia{padding-top:calc(var(--sec)*1.3 - var(--eb))}
+@media (min-width:960px){#grande-dia{padding-top:calc(var(--sec)*1.1 - var(--eb))}}
+.fotos-base,.fotos-base.foto-casal,.fotos-base.foto-pres,.fotos-base.foto-local{border:0!important}
+@media (max-width:959px){
+  #grande-dia .foto-casal,#presentes .foto-pres{width:calc(100% + 52px);max-width:none;margin-inline:-26px;border:0}
+  body.pg-presentes #presentes .foto-pres{width:calc(100% + 44px);margin:16px -22px 0}
+}
+/* ===== Confirmar presença (página) ===== */
+.rsvp-grade{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;padding-bottom:12px}
+body:not(.pg-presenca) #presenca{padding-top:0}
+body:not(.pg-presenca) #presenca .rodape{margin-top:0;border-top:0;padding-top:64px}
+body:not(.pg-presenca) #presenca .rsvp-grade,body:not(.pg-presenca) #presenca .voltar{display:none}
+.rsvp-grade h2{margin:0;font-size:clamp(3.2rem,15vw,4.6rem)}
+.rsvp-grade .leg{margin:14px 0 0;max-width:none}
+.rsvp-acao{margin-top:34px;display:grid;gap:16px;justify-items:center}
+#rsvp-caixa.rsvp-acao{margin-top:34px}
+.rsvp-acao .botao-conf{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:999px;background:var(--creme);color:var(--musgo-escuro);border:1px solid var(--creme);text-decoration:none;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .25s,color .25s,transform .25s}
+.rsvp-acao .botao-conf:hover{background:transparent;color:var(--creme)}
+.rsvp-acao .prazo{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--azul);font-weight:500}
+.rsvp-acao .alt{font-size:.8rem;color:var(--azul-claro);text-decoration:none;border-bottom:1px solid rgba(220,230,237,.4);padding-bottom:2px}
+body.pg-presenca #presenca .rodape{margin-top:auto;padding:26px 0 6px}
+body.pg-presenca #presenca .rodape .mono .ini{font-size:4.8rem}
+body.pg-presenca #presenca .rodape .mono .lin{margin:12px auto 10px}
+body.pg-presenca #presenca .rodape .mono{margin:0 auto 20px}
+@media (max-width:959px){body.pg-presenca #presenca .rodape{padding-top:22px}}
+body.pg-presenca #presenca .rodape .nomes{font-size:1.7rem}
+body.pg-presenca #presenca .rodape .fim{font-size:1.05rem;margin-top:8px}
+body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+@media (max-width:959px) and (max-height:720px){
+  body.pg-presenca #presenca .rodape .mono,body.pg-presenca #presenca .rodape .fim{display:none}
+  body.pg-presenca #presenca .rodape{margin-top:10px;padding-top:14px}
+  body.pg-presenca #presenca .rodape .mono .ini{font-size:3rem}
+}
+@media (min-width:960px){
+  body.pg-presenca #presenca{display:flex;flex-direction:column;height:100vh;min-height:0;padding-bottom:28px;box-sizing:border-box}
+  .rsvp-grade h2{font-size:clamp(5rem,7vw,6.8rem)}
+  body.pg-presenca #presenca .rodape .mono .ini{font-size:5rem}
+}
+</style>
+<script>
+/* =====================================================================
+   ONDE EDITAR: tudo o que muda no site fica neste bloco.
+   Deixe null (ou lista vazia) no que ainda não existe.
+   rascunho: true  -> mostra, só para vocês, marcações laranja "pendente"
+                      e o botão "Pendências". Troque para false antes de compartilhar:
+                      aí o que falta simplesmente não aparece.
+   ===================================================================== */
+const S='stroke="#2F3D2F" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const ICONES={
+camisa:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M38 22 L50 16 L60 30 L70 16 L82 22 L102 40 L108 108 L96 110 L86 74 L84 122 L36 122 L34 74 L24 110 L12 108 L18 40 Z" fill="#EFE6D2"/><path d="M50 16 L60 34 L51 40 L43 26 Z" fill="#fff"/><path d="M70 16 L60 34 L69 40 L77 26 Z" fill="#fff"/><path d="M60 34 V122" fill="none"/><circle cx="60" cy="50" r="1.4" fill="#2F3D2F"/><circle cx="60" cy="66" r="1.4" fill="#2F3D2F"/><circle cx="60" cy="82" r="1.4" fill="#2F3D2F"/><circle cx="60" cy="98" r="1.4" fill="#2F3D2F"/><circle cx="60" cy="112" r="1.4" fill="#2F3D2F"/><path d="M68 56 H80 V68 L74 71 L68 68 Z" fill="none"/></svg>`,
+blazer:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M36 20 L50 14 L60 40 L70 14 L84 20 L104 44 L96 102 L84 98 L84 124 L36 124 L36 98 L24 102 L16 44 Z" fill="#8A946F"/><path d="M50 14 L60 70 L70 14 L60 26 Z" fill="#EFE6D2"/><path d="M50 14 L38 40 L52 52 L60 40 Z" fill="#7B8661"/><path d="M70 14 L82 40 L68 52 L60 40 Z" fill="#7B8661"/><path d="M60 70 V124" fill="none"/><circle cx="64" cy="88" r="1.6" fill="#2F3D2F"/><circle cx="64" cy="104" r="1.6" fill="#2F3D2F"/><path d="M70 74 H80" fill="none"/></svg>`,
+calca:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M34 12 H86 L91 46 L83 130 H63 L60 60 L57 130 H37 L29 46 Z" fill="#CDB98E"/><path d="M34 12 H86 V21 H34 Z" fill="#B8A173"/><path d="M60 21 V60" fill="none"/><path d="M36 28 Q44 38 40 52" fill="none"/><path d="M84 28 Q76 38 80 52" fill="none"/><path d="M47 40 L46 126 M73 40 L74 126" fill="none" stroke-width="1" opacity=".5"/></svg>`,
+sapato:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M10 100 V80 C10 76 14 74 20 74 C32 74 40 72 48 66 C54 62 60 60 68 63 C82 68 98 76 108 88 C113 94 111 100 104 100 Z" fill="#7A5A3C"/><path d="M8 100 H106 V105 H8 Z" fill="#3A2A1C"/><path d="M12 77 C24 74 38 74 48 66" fill="none"/><path d="M52 66 C56 74 68 78 82 76" fill="none"/><path d="M62 70 L66 78" fill="none"/></svg>`,
+vestido:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M47 8 H53 L60 26 L67 8 H73 L75 50 L72 60 L102 132 H18 L48 60 L45 50 Z" fill="#A9B79B"/><path d="M47 60 H73" fill="none"/><path d="M58 62 L52 130 M62 62 L68 130 M53 62 L36 130 M67 62 L84 130" fill="none" stroke-width="1" opacity=".5"/></svg>`,
+conjunto:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M40 56 H80 L100 134 H65 L60 82 L55 134 H20 Z" fill="#8FA38A"/><path d="M40 62 H80" fill="none"/><path d="M42 8 H78 L98 28 L90 40 L81 33 V60 H39 V33 L30 40 L22 28 Z" fill="#EFE6D2"/><path d="M52 8 Q60 22 68 8" fill="none"/></svg>`,
+salto:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M14 46 C12 64 16 82 22 96 L22 118 H38 V100 C52 100 66 104 80 108 C94 110 104 112 110 112 C112 116 108 118 102 118 H70 L62 112 C56 108 50 100 44 94 L40 94 L38 100 Z" fill="none"/><path d="M14 46 C20 42 28 44 34 50 C44 62 60 82 80 90 C96 96 108 100 112 108 C113 114 110 118 104 118 H62 C54 118 46 112 40 104 L38 100 V118 H22 V98 C18 86 12 62 14 46 Z" fill="#B58A62"/><path d="M14 52 C22 50 30 54 36 60" fill="none"/></svg>`,
+xale:`<svg viewBox="0 0 120 140" aria-hidden="true" ${S}><path d="M20 26 C40 16 80 16 100 26 L104 106 C82 114 38 114 16 106 Z" fill="#CDB98E"/><path d="M22 46 C44 38 76 38 98 46 M20 66 C44 58 76 58 100 66 M18 86 C44 78 78 78 102 86" fill="none" stroke-width="1.2" opacity=".6"/><path d="M20 110 V126 M28 111 V128 M36 112 V129 M44 113 V130 M52 113 V130 M60 113 V130 M68 113 V130 M76 113 V130 M84 112 V129 M92 111 V128 M100 110 V126" fill="none" stroke-width="1.2"/></svg>`
+};
+
+const CASAL = {
+  rascunho: true,
+  tema: "fino",            // "fino" (verde profundo, marfim e bronze) ou "azul" (verde e azul-poeira)
+
+  noiva: "Carine",
+  noivo: "Vinicius",
+
+  // Data e hora: "2027-11-06T17:30" (sábado, 06/11/2027). Sem hora: "2027-11-06".
+  data: "2027-11-06T17:30",
+  horarioProvisorio: true,   // lembrete de pendência; troque para false quando confirmarem
+  localNome: "Estalagem La Hacienda",           // ex.: "Sítio Jardim das Flores"
+  endereco: "Estrada Serra Grande, 4200, Gramado, RS",            // ex.: "Estrada das Rosas, km 4, Cidade - UF"
+  cidade: "Gramado, RS",
+  mapaUrl: "https://maps.app.goo.gl/yfbMiPkUQ3bRAfgh7",             // link do Google Maps; se vazio, é gerado pelo endereço
+  hashtag: null,             // ex.: "#CarineEVinicius"
+
+  seloTexto: "wedding",      // palavra que gira no selo, depois da data (ex.: "wedding", "save the date")
+
+  frases: {
+    abertura: "Um dia ao ar livre, cercados de quem a gente ama.",
+    faixa1: "Debaixo do céu, com quem a gente ama."
+  },
+
+  // hora null = pendente. Recepção uma hora antes da cerimônia.
+  programacao: [
+    { hora: "16h30", titulo: "Recepção", desc: "Chegada, boas-vindas e um brinde." },
+    { hora: "17h30", titulo: "Cerimônia", desc: "O momento do sim, ao ar livre." },
+    { hora: null, titulo: "Coquetel", desc: "Petiscos, bebidas e boa conversa." },
+    { hora: null, titulo: "Jantar e festa", desc: "Mesa farta, música e pista de dança." }
+  ],
+
+  // texto null = pendente (some quando rascunho for false)
+  dicas: [
+    { titulo: "Estacionamento", texto: "No próprio local." }
+  ],
+
+  traje: {
+    estilo: "Esporte fino",
+    obs: "Cerimônia ao ar livre, no fim da tarde, com chão de grama. Leve um casaquinho para a noite.",
+    eles: [
+      { nome: "Terno claro ou bege" },
+      { nome: "Camisa de linho ou social" },
+      { nome: "Calça de alfaiataria" },
+      { nome: "Sapato social ou mocassim" }
+    ],
+    elas: [
+      { nome: "Vestido midi ou longo" },
+      { nome: "Conjunto de alfaiataria" },
+      { nome: "Salto bloco ou sapatilha" },
+      { nome: "Xale ou casaquinho para a noite" }
+    ],
+    chips: ["Branco e off-white", "Jeans", "Tênis", "Camiseta e bermuda", "Salto fino (grama)", "Cores muito chamativas"],
+    mostrarPaleta: false,    // true quando definirem as cores
+    paleta: [
+      { nome: "Musgo", cor: "#3C4B31" },
+      { nome: "Sálvia", cor: "#A9B79B" },
+      { nome: "Azul-poeira", cor: "#9DB6C9" },
+      { nome: "Creme", cor: "#F8F5EE" },
+      { nome: "Prata", cor: "#C6CDD1" }
+    ]
+  },
+
+  presentes: {
+    mensagem: null,          // troque o texto de abertura, se quiser
+    pixChave: null,          // e-mail, CPF, telefone ou chave aleatória
+    pixNome: null,           // nome do favorecido
+    valorLivre: true,        // cartão extra "Outro valor"
+    exemploCotas: true,      // true = lembrete de que as cotas são de exemplo
+    cotas: [
+      { titulo: "Jantar a dois", valor: 150 },
+      { titulo: "Passeio inesquecível", valor: 250 },
+      { titulo: "Noites de hospedagem", valor: 500 },
+      { titulo: "Passagens aéreas", valor: 800 }
+    ]
+  },
+
+  rsvp: {
+    formulario: null,        // link do Google Forms, ex.: "https://forms.gle/xxxx"
+    whatsapp: null,          // opcional: só números com DDI e DDD, ex.: "5511999999999"
+    prazo: null,             // ex.: "2027-09-01"
+    mensagem: "Olá! Quero confirmar minha presença no casamento de Carine e Vinicius. Meu nome é: "
+  },
+
+  // Fotos: caminho do arquivo (ex.: "fotos/capa.jpg") ou { src, mobile } com versão vertical para o celular. null = espaço reservado.
+  // As fotos atuais são do La Hacienda (local em estudo, uso autorizado pelo local).
+  // capa = tela cheia no início (o local; na vertical ou quadrada funciona melhor no celular)
+  fotos: {
+    capa: { src: "fotos/capa.jpg", mobile: "fotos/capa-mobile.jpg" },
+    dia1: null,
+    faixa1: { src: "fotos/faixa1.jpg", mobile: "fotos/faixa1-mobile.jpg" },
+    luadelmel: null
+  }
+};
+/* ===================== daqui para baixo não precisa mexer ===================== */
+
+(function(){
+  const C = CASAL;
+  const $ = (s, r=document) => r.querySelector(s);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt!=null) e.textContent = txt; return e; };
+  const pend = t => el("span","pend",t);
+  const brl = v => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(v);
+  const bind = (k, v) => document.querySelectorAll('[data-bind="'+k+'"]').forEach(n => n.textContent = v);
+  const p2 = n => String(n).padStart(2,"0");
+  document.body.classList.toggle("rascunho", !!C.rascunho);
+  document.documentElement.dataset.tema = C.tema === "azul" ? "azul" : "fino";
+
+  // cabeçalho e menu
+  const topo = $("#topo"), menu = $("#menu"), btnMenu = $("#btn-menu");
+  const heroEl = document.querySelector("#inicio");
+  const onScroll = () => { const hb = heroEl ? heroEl.getBoundingClientRect().bottom : 0, alt = topo.offsetHeight || 68, x = Math.min(1, Math.max(0, 1 - (hb - alt) / 360)), t = x * x * (3 - 2 * x); topo.style.setProperty("--ta", t.toFixed(3)); topo.classList.toggle("rolou", t > 0); };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("fora", !e.isIntersecting)), {rootMargin:"80px"}); document.querySelectorAll(".selo").forEach(x => io.observe(x)); }
+  function abrirMenu(abrir){
+    menu.hidden = !abrir; menu.classList.toggle("aberto", abrir);
+    document.body.classList.toggle("menu-aberto", abrir);
+    btnMenu.setAttribute("aria-expanded", String(abrir));
+    if (abrir) $("#fechar-menu").focus(); else btnMenu.focus();
+  }
+  btnMenu.addEventListener("click", () => abrirMenu(true));
+  $("#fechar-menu").addEventListener("click", () => abrirMenu(false));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.hidden = true; menu.classList.remove("aberto"); document.body.classList.remove("menu-aberto"); btnMenu.setAttribute("aria-expanded","false"); }));
+  addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) abrirMenu(false); });
+
+  // nomes e frases
+  const A = C.noiva.charAt(0).toUpperCase(), B = C.noivo.charAt(0).toUpperCase();
+  bind("noiva", C.noiva); bind("noivo", C.noivo); bind("inicialA", A); bind("inicialB", B);
+  const F = C.frases || {};
+  if (F.abertura) bind("fraseAbertura", F.abertura);
+  if (F.faixa1) bind("fraseFaixa1", F.faixa1);
+
+  // selos
+  let nSelo = 0;
+  function selo(host, txt, ini){
+    const id = "circ" + (++nSelo);
+    host.innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="Selo"><defs><path id="'+id+'" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle class="fundo" cx="100" cy="100" r="98"/><g class="gira"><text><textPath href="#'+id+'" textLength="485" lengthAdjust="spacing"></textPath></text></g><text class="ini" x="72" y="112" text-anchor="middle"></text><text class="ini mini" x="100" y="110" text-anchor="middle">&amp;</text><text class="ini" x="128" y="112" text-anchor="middle"></text></svg>';
+    host.querySelector("textPath").textContent = txt.toUpperCase();
+    const ii = host.querySelectorAll(".ini:not(.mini)"); ii[0].textContent = A; ii[1].textContent = B;
+  }
+
+  function mono(host, data){
+    host.replaceChildren();
+    const ini = el("div","ini"); ini.append(document.createTextNode(A), el("i","","&"), document.createTextNode(B));
+    host.append(ini);
+    if (data) { host.append(el("span","lin"), el("div","dt",data)); }
+    host.setAttribute("role","img"); host.setAttribute("aria-label", A + " e " + B + (data ? " · " + data : ""));
+  }
+
+  // data e local
+  const d = C.data ? new Date(C.data) : null;
+  const dataOk = d && !isNaN(d);
+  const temHora = dataOk && /T\d\d:\d\d/.test(C.data);
+  const horaTxt = temHora ? d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}).replace(":", "h") : null;
+  const dataLonga = dataOk ? d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : null;
+  const dataCurta = dataOk ? d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}) : null;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const iniciais = A + " & " + B;
+
+  if (dataOk) {
+    const mes = d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
+    const base = p2(d.getDate()) + " " + mes + " " + d.getFullYear() + " · " + (C.seloTexto || "wedding") + " · ";
+    mono($("#selo-topo"), p2(d.getDate()) + " · " + p2(d.getMonth()+1) + " · " + d.getFullYear());
+    $("#quando").replaceChildren(document.createTextNode(cap(dataLonga) + (horaTxt ? " · " + horaTxt : "")));
+    $("#d-data").replaceChildren(el("strong","",cap(dataLonga)));
+    bind("rodapeData", "Nos vemos em " + dataCurta);
+  } else {
+    mono($("#selo-topo"), "");
+  }
+  mono($("#selo-rodape"), dataOk ? p2(d.getDate()) + " · " + p2(d.getMonth()+1) + " · " + d.getFullYear() : "");
+  { const mt = $("#selo-topo");
+    if ("IntersectionObserver" in window) { mt.classList.add("rev"); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mt.classList.add("vem"); o.disconnect(); } }, {threshold:.6, rootMargin:"0px 0px -8% 0px"}); o.observe(mt); } }
+  if (horaTxt) $("#d-hora").replaceChildren(el("strong","",horaTxt));
+  if (C.localNome || C.endereco) {
+    const nodes = [];
+    if (C.localNome) nodes.push(el("strong","",C.localNome));
+    if (C.endereco) nodes.push(el("em","",C.endereco));
+    $("#d-local").replaceChildren(...nodes);
+  }
+
+  // contagem regressiva
+  const ids = {dias:$("#c-dias"), horas:$("#c-horas"), min:$("#c-min"), seg:$("#c-seg")};
+  function tick(){
+    const diff = d - new Date();
+    if (diff <= 0) { Object.values(ids).forEach(n => n.textContent = "00"); return; }
+    const s = Math.floor(diff/1000);
+    ids.dias.textContent = Math.floor(s/86400);
+    ids.horas.textContent = p2(Math.floor(s%86400/3600));
+    ids.min.textContent = p2(Math.floor(s%3600/60));
+    ids.seg.textContent = p2(s%60);
+  }
+  if (dataOk) { tick(); setInterval(tick, 1000); }
+  else { $("#contagem").classList.add("so-rascunho"); }
+
+  // trilhos que rolam de lado
+  function setas(trilho, ant, prox){
+    const passo = () => { const c = trilho.querySelector(".cartao"); return c ? c.getBoundingClientRect().width + 14 : 280; };
+    ant.addEventListener("click", () => trilho.scrollBy({left:-passo(), behavior:"smooth"}));
+    prox.addEventListener("click", () => trilho.scrollBy({left:passo(), behavior:"smooth"}));
+  }
+
+  // programação
+  const tp = $("#trilho-prog");
+  (C.programacao || []).forEach((it, i) => {
+    const c = el("article","cartao" + (i%2 ? " sal" : ""));
+    c.append(el("span","num",p2(i+1)));
+    if (it.hora) c.append(el("div","hora",it.hora)); else { const w = el("div","hora"); w.append(pend("horário")); c.append(w); }
+    c.append(el("h3","",it.titulo));
+    if (it.desc) c.append(el("p","",it.desc));
+    tp.append(c);
+  });
+  setas(tp, $("#prog-ant"), $("#prog-prox"));
+  document.querySelectorAll(".trilho").forEach(t => {
+    let down = false, sx = 0, sl = 0, moved = false, v = 0, lx = 0, lt = 0, raf = 0;
+    const para = () => { cancelAnimationFrame(raf); raf = 0; };
+    t.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      para(); down = true; moved = false; sx = lx = e.clientX; sl = t.scrollLeft; lt = performance.now(); v = 0;
+    });
+    addEventListener("pointermove", e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 4) { moved = true; t.classList.add("arrastando"); }
+      if (!moved) return;
+      t.scrollLeft = sl - dx;
+      const now = performance.now(), dt = Math.max(1, now - lt);
+      v = 0.8 * v + 0.2 * ((lx - e.clientX) / dt); lx = e.clientX; lt = now;
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return; down = false;
+      if (!moved) return;
+      t.dataset.drag = "1"; setTimeout(() => delete t.dataset.drag, 80);
+      t.classList.remove("arrastando");
+      if (performance.now() - lt > 90) v = 0;
+      let ult = performance.now();
+      const passo = now => {
+        const dt = Math.min(40, now - ult); ult = now;
+        t.scrollLeft += v * dt; v *= Math.pow(0.94, dt / 16);
+        const fim = t.scrollLeft <= 0 || t.scrollLeft >= t.scrollWidth - t.clientWidth - 1;
+        if (Math.abs(v) > 0.02 && !fim) raf = requestAnimationFrame(passo); else raf = 0;
+      };
+      if (Math.abs(v) > 0.05) raf = requestAnimationFrame(passo);
+    });
+    t.addEventListener("wheel", para, { passive: true });
+    t.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    t.addEventListener("dragstart", e => e.preventDefault());
+  });
+  const marcaSetas = () => { const st = tp.parentElement.querySelector(".setas"); if (st) st.classList.toggle("rola", tp.scrollWidth > tp.clientWidth + 4); };
+  marcaSetas(); addEventListener("resize", marcaSetas); addEventListener("load", marcaSetas);
+  if (!(C.programacao||[]).length) $("#programacao").hidden = true;
+
+  // como chegar
+  if (C.localNome || C.endereco) $("#endereco-bloco").textContent = [C.localNome, C.endereco].filter(Boolean).join(" · ");
+  const btn = $("#btn-mapa");
+  const mapa = C.mapaUrl || (C.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((C.localNome? C.localNome+", ":"") + C.endereco) : null);
+  if (mapa) btn.href = mapa; else { btn.classList.add("so-rascunho"); $("#pend-mapa").hidden = false; }
+  const dicas = $("#lista-dicas");
+  (C.dicas||[]).forEach(t => {
+    const x = el("div","dica" + (t.texto ? "" : " so-rascunho")); x.append(el("b","",t.titulo));
+    if (t.texto) x.append(el("span","",t.texto)); else { const s = el("span"); s.append(pend("texto")); x.append(s); }
+    dicas.append(x);
+  });
+
+  // traje
+  const tj = C.traje || {};
+  if (tj.estilo) $("#traje-estilo").textContent = tj.estilo;
+  if (tj.obs) $("#traje-obs").textContent = tj.obs; else $("#traje-obs").hidden = true;
+  [["eles","#look-eles"],["elas","#look-elas"]].forEach(([k,sel]) => { const g = $(sel); (tj[k]||[]).forEach(it => { const d = el("div","look"); d.append(el("span","",it.nome)); g.append(d); }); });
+  const bd = $("#btn-dicas");
+  if (!(tj.eles||[]).length && !(tj.elas||[]).length) bd.hidden = true;
+  [["#btn-dicas","#looks-wrap"],["#btn-evitar","#evitar-wrap"]].forEach(([b,w]) => { $(b).addEventListener("click", () => { const p = $(w), abrir = !p.classList.contains("aberto"); p.classList.toggle("aberto", abrir); p.inert = !abrir; $(b).setAttribute("aria-expanded", abrir); }); });
+  if (!(tj.chips||[]).length) $("#btn-evitar").parentElement.hidden = true;
+  const tc = $("#traje-chips"); (tj.chips||[]).forEach(t => { const d = el("div","look"); d.append(el("span","",t)); tc.append(d); });
+  if (tj.mostrarPaleta && (tj.paleta||[]).length) {
+    const pal = $("#paleta");
+    pal.style.gridTemplateColumns = "repeat(" + tj.paleta.length + ",1fr)";
+    tj.paleta.forEach(c => { const f = el("figure"); const i = el("i"); i.style.background = c.cor; f.append(i, el("figcaption","",c.nome)); pal.append(f); });
+  } else { $("#bloco-paleta").hidden = true; }
+
+  // presentes
+  const pr = C.presentes || {};
+  if (pr.mensagem) $("#pres-msg").textContent = pr.mensagem;
+  if (pr.exemploCotas) $("#nota-exemplo").hidden = false;
+  const tcotas = $("#trilho-cotas");
+  const modal = $("#modal-pix");
+  const abrirCota = c => {
+    $("#m-titulo").textContent = c.titulo;
+    const mv = $("#m-valor"); mv.classList.toggle("livre", c.valor == null);
+    mv.textContent = c.valor != null ? "R$ " + Number(c.valor).toLocaleString("pt-BR") : "Valor à sua escolha";
+    const ch = $("#m-chave"); ch.replaceChildren();
+    const fav = $("#m-fav");
+    if (pr.pixChave) {
+      const code = el("code","",pr.pixChave); ch.append(code);
+      const b = el("button","pilula","Copiar chave"); b.type = "button";
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(pr.pixChave); b.textContent = "Chave copiada"; }
+        catch(e) { const r = document.createRange(); r.selectNodeContents(code); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = "Selecionada, copie acima"; }
+        setTimeout(() => b.textContent = "Copiar chave", 2500);
+      });
+      ch.append(b);
+      if (pr.pixNome) { fav.textContent = "Favorecido: " + pr.pixNome; fav.hidden = false; } else fav.hidden = true;
+    } else { ch.append(pend("chave pix")); fav.hidden = true; }
+    modal.showModal();
+  };
+  const cartoes = (pr.cotas||[]).slice();
+  if (pr.valorLivre) cartoes.push({ titulo: "Outro valor", livre: true, sub: "Contribua com o quanto quiser" });
+  cartoes.forEach((c, i) => {
+    const x = el("article","cartao"); x.setAttribute("role","button"); x.tabIndex = 0;
+    x.append(el("span","num",p2(i+1)), el("h3","",c.titulo));
+    if (c.sub) x.append(el("p","",c.sub));
+    const rod = el("div","rod");
+    if (c.valor != null) { const v = el("div","valor"); v.append(el("small","","R$"), document.createTextNode(Number(c.valor).toLocaleString("pt-BR"))); rod.append(v); }
+    else rod.append(el("div","valor livre","Você escolhe"));
+    rod.append(el("span","ir","Presentear →")); x.append(rod);
+    const abre = () => { if (tcotas.dataset.drag) return; abrirCota(c.livre ? { titulo: c.titulo } : c); };
+    x.addEventListener("click", abre);
+    x.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abre(); } });
+    tcotas.append(x);
+  });
+  if (!cartoes.length) tcotas.hidden = true;
+  $("#m-fechar").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+  // confirmar presença: botão que abre o formulário (Google Forms)
+  const rs = C.rsvp || {};
+  (function(){
+    const caixa = $("#rsvp-caixa"); caixa.replaceChildren();
+    if (rs.formulario) {
+      const a = el("a","botao-conf","Confirmar presença"); a.href = rs.formulario; a.target = "_blank"; a.rel = "noopener"; caixa.append(a);
+    } else {
+      caixa.append(el("span","botao-conf","Confirmar presença"), pend("link do formulário"));
+      caixa.firstChild.style.opacity = ".5";
+    }
+    if (rs.prazo) { const pz = new Date(rs.prazo + (rs.prazo.length<=10 ? "T12:00" : "")); if(!isNaN(pz)) caixa.append(el("p","prazo","Confirme até " + pz.toLocaleDateString("pt-BR",{day:"numeric",month:"long"}))); }
+    if (rs.whatsapp) {
+      const w = el("a","alt","Prefere o WhatsApp? Chame aqui"); w.href = "https://wa.me/" + rs.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent(rs.mensagem || ""); w.target = "_blank"; w.rel = "noopener"; caixa.append(w);
+    }
+  })();
+
+  if (C.hashtag) { const h = $("#hashtag"); h.textContent = C.hashtag; h.hidden = false; }
+
+  // fotos
+  const camera = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.500-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></svg>';
+  document.querySelectorAll("[data-foto]").forEach(f => {
+    const src = (C.fotos||{})[f.dataset.foto];
+    if (src) {
+      const img = new Image(); img.alt = f.dataset.rotulo || ""; img.src = typeof src === "string" ? src : src.src;
+      if (typeof src === "object" && src.mobile) {
+        const pic = document.createElement("picture"); pic.style.display = "contents";
+        const so = document.createElement("source"); so.media = "(max-width: 700px)"; so.srcset = src.mobile;
+        pic.append(so, img); f.prepend(pic);
+      } else f.prepend(img);
+      f.classList.add("tem-foto");
+    }
+    if (!f.querySelector(".ph")) { const ph = el("div","ph"); ph.innerHTML = camera; ph.append(el("span","", f.dataset.rotulo || "Foto")); f.append(ph); }
+  });
+
+  // painel de pendências (só no rascunho)
+  const L = [];
+  if (!dataOk) L.push(["Data do casamento","#grande-dia"]);
+  if (C.horarioProvisorio) L.push(["Confirmar horário","#grande-dia","provisório: " + (horaTxt || "a definir")]);
+  if (!C.localNome && !C.endereco) L.push(["Local e endereço","#como-chegar"]);
+  if (!mapa) L.push(["Link do mapa","#como-chegar"]);
+  const semHora = (C.programacao||[]).filter(i => !i.hora).map(i => i.titulo);
+  if (semHora.length) L.push(["Horários da programação","#programacao", semHora.join(", ")]);
+  const semDica = (C.dicas||[]).filter(t => !t.texto).map(t => t.titulo);
+  if (semDica.length) L.push(["Dicas de chegada","#como-chegar", semDica.join(", ")]);
+  if (!tj.estilo) L.push(["Estilo do traje","#traje"]);
+  if (!tj.mostrarPaleta) L.push(["Cores do traje","#traje"]);
+  if (!pr.pixChave) L.push(["Chave Pix","#presentes"]);
+  if (pr.exemploCotas) L.push(["Cotas reais da lua de mel","#presentes"]);
+  if (!rs.whatsapp) L.push(["Como confirmar presença","#presenca"]);
+  if (!rs.prazo) L.push(["Prazo de confirmação","#presenca"]);
+  const rotFotos = {capa:"Foto do local (início)", dia1:"Foto do casal", faixa1:"Foto do local (como chegar)", luadelmel:"Foto da lua de mel"};
+  const semFoto = Object.keys(rotFotos).filter(k => !(C.fotos||{})[k]).map(k => rotFotos[k]);
+  if (semFoto.length) L.push(["Fotos","#inicio", semFoto.join(", ")]);
+  const ul = $("#pend-lista");
+  L.forEach(([t, href, nota]) => { const li = el("li"); const a = el("a","",t); a.href = href; li.append(a); if (nota) li.append(el("small","",nota)); ul.append(li); a.addEventListener("click", () => $("#pend-painel").hidden = true); });
+  const pb = $("#pend-btn"), pp = $("#pend-painel");
+  $("#rever-abertura").addEventListener("click", () => {
+    const d = document.documentElement; pp.hidden = true;
+    window.scrollTo(0, 0);
+    d.classList.remove("intro-go"); d.classList.add("intro-pre"); void d.offsetWidth;
+    setTimeout(() => d.classList.add("intro-go"), 80);
+  });
+  pb.textContent = "Pendências · " + L.length;
+  pb.addEventListener("click", () => { pp.hidden = !pp.hidden; pb.setAttribute("aria-expanded", String(!pp.hidden)); });
+})();
+</script>
+<div id="veu" aria-hidden="true"></div>
+<script>
+(function(){
+  var body = document.body;
+  var PAGS = { "#presentes": { cls: "pg-presentes", hash: "#/presentes" }, "#presenca": { cls: "pg-presenca", hash: "#/confirmar" } };
+  var CLS = ["pg-presentes", "pg-presenca"];
+  function atual(){ for (var i = 0; i < CLS.length; i++) if (body.classList.contains(CLS[i])) return CLS[i]; return null; }
+  function abrirPag(c){ CLS.forEach(function(x){ body.classList.toggle(x, x === c); }); window.scrollTo({top:0,behavior:"instant"}); }
+  function fecharPag(){ CLS.forEach(function(x){ body.classList.remove(x); }); body.classList.add("volta"); requestAnimationFrame(function(){ requestAnimationFrame(function(){ window.dispatchEvent(new Event("scroll")); }); }); }
+  function irPara(hash){
+    var estava = !!atual(); if (estava) fecharPag();
+    var alvo = hash && hash.length > 1 ? document.querySelector(hash) : null;
+    if (alvo) requestAnimationFrame(function(){ alvo.scrollIntoView({behavior: estava ? "instant" : "smooth", block:"start"}); });
+    else window.scrollTo({top:0,behavior:"instant"});
+  }
+  var ocupado = false, reduz = matchMedia("(prefers-reduced-motion:reduce)").matches, veu = document.getElementById("veu");
+  function cor(c){ var cs = getComputedStyle(document.documentElement); return c === "pg-presenca" ? (cs.getPropertyValue("--musgo").trim() || "#2A3328") : (cs.getPropertyValue("--creme").trim() || "#F5F1E8"); }
+  function troca(c, fn){
+    if (reduz) { fn(); return; }
+    if (ocupado) return; ocupado = true;
+    veu.style.background = cor(c); veu.classList.remove("sai"); void veu.offsetWidth; veu.classList.add("on");
+    setTimeout(function(){
+      fn();
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ veu.classList.add("sai"); veu.classList.remove("on"); }); });
+      setTimeout(function(){ ocupado = false; }, 1350);
+    }, 760);
+  }
+  function porHash(h){ for (var k in PAGS) if (PAGS[k].hash === h) return PAGS[k]; return null; }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var h = a.getAttribute("href"), pg = PAGS[h];
+    if (pg) { e.preventDefault(); if (atual() === pg.cls) return; troca(pg.cls, function(){ try { history.pushState({}, "", pg.hash); } catch(err) {} abrirPag(pg.cls); }); return; }
+    if (atual() && h.length > 1) { e.preventDefault(); troca(atual(), function(){ try { history.pushState({}, "", h); } catch(err) {} irPara(h); }); }
+  });
+  addEventListener("popstate", function(){ var pg = porHash(location.hash); troca(pg ? pg.cls : atual(), function(){ if (pg) abrirPag(pg.cls); else if (atual()) irPara(location.hash); }); });
+  var ini = porHash(location.hash); if (ini) abrirPag(ini.cls);
+})();
+</script>
+</body>
+</html>
