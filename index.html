@@ -8,7 +8,7 @@ var pronto=false,img=false,t0=Date.now();
 function tenta(){if(pronto)return;if(document.visibilityState!=="visible"&&Date.now()-t0<1500)return;var im=document.querySelector("#inicio .foto-fundo img");if(im&&!im.complete&&Date.now()-t0<3500)return;pronto=true;var vai=function(){requestAnimationFrame(function(){requestAnimationFrame(go)})};if(im&&im.decode){im.decode().then(vai,vai)}else vai()}
 document.addEventListener("visibilitychange",tenta);window.addEventListener("load",tenta);window.addEventListener("pageshow",tenta);window.addEventListener("focus",tenta);var iv=setInterval(function(){tenta();if(pronto)clearInterval(iv)},250);setTimeout(go,4500);})();
 </script>
-<style>html.intro-boot{background:#1b2418}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
+<style>html.intro-boot{background:#232e1c}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#222c1f">
@@ -953,11 +953,11 @@ html,body{background:#9a988f}
 #som.mudo .off{display:block}
 body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
-html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#1b2418}
-html,body{background:#1b2418}
+html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#232e1c}
+html,body{background:#232e1c}
 #grad-topo{display:none}
 @media (max-width:959px){
-  #grad-topo{display:block;position:absolute;left:0;right:0;top:0;height:112px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(27,36,24,1) 0%,rgba(27,36,24,.92) 12%,rgba(27,36,24,.8) 24%,rgba(27,36,24,.64) 36%,rgba(27,36,24,.48) 48%,rgba(27,36,24,.33) 60%,rgba(27,36,24,.2) 72%,rgba(27,36,24,.1) 84%,rgba(27,36,24,.03) 94%,rgba(27,36,24,0) 100%)}
+  #grad-topo{display:block;position:absolute;left:0;right:0;top:0;height:112px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(35,46,28,1) 0%,rgba(35,46,28,.92) 12%,rgba(35,46,28,.8) 24%,rgba(35,46,28,.64) 36%,rgba(35,46,28,.48) 48%,rgba(35,46,28,.33) 60%,rgba(35,46,28,.2) 72%,rgba(35,46,28,.1) 84%,rgba(35,46,28,.03) 94%,rgba(35,46,28,0) 100%)}
 }
 </style>
 <script>
