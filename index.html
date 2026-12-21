@@ -953,15 +953,7 @@ html,body{background:#9a988f}
 body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
 html.intro-boot,html.intro-boot body,html.intro-pre:not(.intro-go),html.intro-pre:not(.intro-go) body{background:#0b0e09}
-html.intro-go.intro-pre,html.intro-go.intro-pre body{transition:background-color 5.4s cubic-bezier(.4,0,.2,1) .2s}
-/* faixa fixa no topo: é dela que o Safari do iPhone tira a cor da barra de status */
-#faixa-topo{display:none}
-@media (max-width:959px){
-  #faixa-topo{display:block;position:fixed;top:0;left:0;right:0;height:14px;z-index:30;pointer-events:none;background:#9a988f}
-  html.intro-boot #faixa-topo,html.intro-pre:not(.intro-go) #faixa-topo{background:#0b0e09}
-  html.intro-go.intro-pre #faixa-topo{transition:background-color 5.4s cubic-bezier(.4,0,.2,1) .2s}
-  body.rolou #faixa-topo{background:#222c1f;transition:background-color .4s}
-}
+html.intro-go.intro-pre,html.intro-go.intro-pre body{transition:background-color 1.4s ease 4.4s}
 </style>
 <script>
 /* =====================================================================
@@ -1371,7 +1363,6 @@ const CASAL = {
 })();
 </script>
 <div id="veu" aria-hidden="true"></div>
-<div id="faixa-topo" aria-hidden="true"></div>
 <audio id="musica" src="fotos/musica.mp3" loop preload="auto"></audio>
 <button id="som" type="button" aria-label="Pausar a música" title="Música"><svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <script>
