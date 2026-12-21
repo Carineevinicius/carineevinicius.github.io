@@ -954,6 +954,9 @@ body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
 html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#1b2418}
 html,body{background:#1b2418}
+@media (max-width:959px){
+  #inicio .foto-fundo::after{content:"";display:block!important;opacity:1!important;position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#1b2418 0%,rgba(27,36,24,.82) 28%,rgba(27,36,24,.4) 62%,rgba(27,36,24,0) 100%)}
+}
 </style>
 <script>
 /* =====================================================================
