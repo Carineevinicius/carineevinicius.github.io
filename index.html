@@ -10,7 +10,8 @@ document.addEventListener("visibilitychange",tenta);window.addEventListener("loa
 </script>
 <style>html.intro-boot{background:#0b0e09}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222c1f">
 <title>Casamento Carine e Vinicius</title>
 <meta name="claude:search" content="Site de casamento ao ar livre, feito primeiro para o celular, de uma página só e com pouco texto. Início em tela cheia com foto do local (paisagem de Gramado, RS), nomes do casal, selo girando com a data, contagem regressiva, o grande dia (6 de novembro de 2027, 17h30), programação em cartões que rolam de lado, como chegar, traje esporte fino com ilustrações do que vestir, presentes por Pix e cotas de lua de mel, confirmar presença. Modo rascunho mostra só para os noivos o que ainda falta preencher. Verde-musgo, sálvia, azul-poeira e creme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -920,6 +921,14 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
 .faltam.rev-tudo{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
 .faltam.rev-tudo.vem{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.faltam.rev-tudo{opacity:1;transform:none;transition:none}}
+/* iPhone: o fundo da primeira tela vai até o fim da tela (atrás da barra do Safari); o conteúdo continua na mesma posição */
+@supports (height:100lvh){
+  @media (max-width:959px){
+    #inicio{min-height:100lvh}
+    .hero{padding-bottom:calc(110px + (100lvh - 100svh))}
+  }
+}
+@media (max-width:959px){.topo{padding-top:env(safe-area-inset-top,0px)}}
 </style>
 <script>
 /* =====================================================================
