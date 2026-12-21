@@ -941,6 +941,16 @@ html,body{background:#9a988f}
     .hero{padding-bottom:calc(110px + 140px + (100lvh - 100svh))}
   }
 }
+
+/* ===== Música de fundo (só aparece se existir fotos/musica.mp3) ===== */
+#som{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,calc(env(safe-area-inset-bottom) + 10px));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(34,44,31,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f5f1ea;display:none;place-items:center;cursor:pointer;padding:0;transition:opacity .4s,transform .3s}
+#som.ok{display:grid}
+#som:hover{transform:scale(1.06)}
+#som svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#som .off{display:none}
+#som.mudo .on{display:none}
+#som.mudo .off{display:block}
+body.pg-presenca #som,body.pg-presentes #som{display:grid}
 </style>
 <script>
 /* =====================================================================
@@ -1350,6 +1360,8 @@ const CASAL = {
 })();
 </script>
 <div id="veu" aria-hidden="true"></div>
+<audio id="musica" src="fotos/musica.mp3" loop preload="auto"></audio>
+<button id="som" type="button" aria-label="Pausar a música" title="Música"><svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <script>
 (function(){
   var body = document.body;
@@ -1386,6 +1398,25 @@ const CASAL = {
   });
   addEventListener("popstate", function(){ var pg = porHash(location.hash); troca(pg ? pg.cls : atual(), function(){ if (pg) abrirPag(pg.cls); else if (atual()) irPara(location.hash); }); });
   var ini = porHash(location.hash); if (ini) abrirPag(ini.cls);
+})();
+
+(function(){
+  const a=document.getElementById("musica"), b=document.getElementById("som"); if(!a||!b) return;
+  const ALVO=.35; let quer=true, fade;
+  try{ if(sessionStorage.getItem("musica")==="off") quer=false; }catch(e){}
+  const salva=v=>{ try{ sessionStorage.setItem("musica",v?"on":"off"); }catch(e){} };
+  const rampa=(para,fim)=>{ clearInterval(fade); fade=setInterval(()=>{ const d=para-a.volume; if(Math.abs(d)<.02){ a.volume=para; clearInterval(fade); fim&&fim(); } else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.02)); },60); };
+  const marca=()=>{ b.classList.toggle("mudo",a.paused); b.setAttribute("aria-label",a.paused?"Tocar a música":"Pausar a música"); };
+  const toca=()=>{ a.volume=0; const r=a.play(); if(r&&r.then) r.then(()=>{ rampa(ALVO); marca(); }).catch(()=>{ esperaGesto(); marca(); }); };
+  let esperando=false;
+  const esperaGesto=()=>{ if(esperando) return; esperando=true;
+    const go=ev=>{ if(ev.target&&ev.target.closest&&ev.target.closest("#som")) return; ["pointerdown","touchend","click","keydown"].forEach(t=>removeEventListener(t,go,true)); esperando=false; if(quer&&a.paused) toca(); };
+    ["pointerdown","touchend","click","keydown"].forEach(t=>addEventListener(t,go,true)); };
+  a.addEventListener("error",()=>{ b.classList.remove("ok"); });
+  a.addEventListener("canplay",()=>{ b.classList.add("ok"); if(quer&&a.paused&&!esperando) toca(); },{once:true});
+  b.addEventListener("click",()=>{ if(a.paused){ quer=true; salva(true); toca(); } else { quer=false; salva(false); rampa(0,()=>{ a.pause(); marca(); }); } });
+  a.addEventListener("play",marca); a.addEventListener("pause",marca);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(!a.paused) a.pause(); } else if(quer&&b.classList.contains("ok")) toca(); });
 })();
 </script>
 </body>
