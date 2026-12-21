@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <script>
 (function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;d.classList.add("intro-pre","intro-boot");var go=function(){if(d.classList.contains("intro-go"))return;d.classList.add("intro-go");d.classList.remove("intro-boot")};
 var pronto=false,img=false,t0=Date.now();
@@ -10,7 +11,6 @@ document.addEventListener("visibilitychange",tenta);window.addEventListener("loa
 <style>html.intro-boot{background:#0b0e09}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Casamento Carine e Vinicius</title>
 <meta name="claude:search" content="Site de casamento ao ar livre, feito primeiro para o celular, de uma página só e com pouco texto. Início em tela cheia com foto do local (paisagem de Gramado, RS), nomes do casal, selo girando com a data, contagem regressiva, o grande dia (6 de novembro de 2027, 17h30), programação em cartões que rolam de lado, como chegar, traje esporte fino com ilustrações do que vestir, presentes por Pix e cotas de lua de mel, confirmar presença. Modo rascunho mostra só para os noivos o que ainda falta preencher. Verde-musgo, sálvia, azul-poeira e creme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,6 +363,7 @@ section.bloco{padding:88px 0}
     <h2 id="t-traje">O que <em>vestir</em></h2>
     <p class="traje-estilo" id="traje-estilo"><span class="pend">estilo</span></p>
     <p class="traje-obs" id="traje-obs"></p>
+    <div class="traje-dir">
     <div class="traje-bloco">
       <button type="button" class="btn-dicas" id="btn-dicas" aria-expanded="false" aria-controls="looks-wrap"><span>Não sabe o que vestir? Veja algumas ideias</span><i aria-hidden="true"></i></button>
       <div id="looks-wrap" class="painel" inert>
@@ -375,6 +376,7 @@ section.bloco{padding:88px 0}
     <div class="traje-bloco">
       <button type="button" class="btn-dicas" id="btn-evitar" aria-expanded="false" aria-controls="evitar-wrap"><span>O que deve evitar</span><i aria-hidden="true"></i></button>
       <div id="evitar-wrap" class="painel" inert><div class="painel-in"><div class="look-grade evitar-grade" id="traje-chips"></div></div></div>
+    </div>
     </div>
     <div id="bloco-paleta">
       <p class="rot paleta-rotulo">As cores do nosso dia</p>
@@ -391,14 +393,17 @@ section.bloco{padding:88px 0}
   .fecho .pilula:hover{background:var(--musgo)}
   .fecho .pilula.vaz{background:transparent;color:var(--musgo-escuro);border-color:rgba(35,46,28,.45)}
   .fecho .pilula.vaz:hover{background:var(--musgo-escuro);color:var(--creme)}
-  @media (max-width:420px){.fecho .pilula{padding:17px 18px;font-size:.6rem;letter-spacing:.14em}.fecho .acoes{gap:10px}}
+  @media (max-width:420px){.fecho .pilula{padding:17px 18px;font-size:.6rem;letter-spacing:.14em}.fecho-btns{gap:10px}}
   @media (min-width:960px){.fecho{padding:96px 0 104px}.fecho .pilula{padding:18px 34px;font-size:.68rem;letter-spacing:.18em}}
   body.pg-presentes .fecho,body.pg-presenca .fecho,body.pg-presentes #presentes-fim{display:none}
   body:not(.pg-presentes) #presentes{display:none}
   </style>
   <div class="acoes">
+    <div class="fecho-txt"><p class="fecho-tit">Você <em>vem?</em></p><p class="fecho-leg">Guardamos um lugar para você.</p></div>
+    <div class="fecho-btns">
     <a class="pilula" href="#presenca">Confirmar presença</a>
     <a class="pilula vaz" href="#presentes">Presentes</a>
+    </div>
   </div>
 </section>
 
@@ -522,6 +527,7 @@ body.pg-presenca #presenca .voltar{align-self:flex-start}
   <div class="wrap">
     <a class="voltar" href="#inicio">&larr; Voltar</a>
     <div class="rsvp-grade">
+      <figure class="fotos-base rsvp-foto" data-foto="capa" data-rotulo="Foto do local (início)" aria-hidden="true"></figure>
       <h2 id="t-rsvp">Você <em>vem?</em></h2>
       <p class="leg">Guardamos um lugar para você.</p>
       <div class="rsvp-acao" id="rsvp-caixa"></div>
@@ -791,6 +797,99 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
   .rsvp-grade h2{font-size:clamp(5rem,7vw,6.8rem)}
   body.pg-presenca #presenca .rodape .mono .ini{font-size:5rem}
 }
+/* ===== Desktop v2: layout de site (só a partir de 960px; o celular não muda) ===== */
+.fecho-txt,.rsvp-foto{display:none}
+.fecho-btns{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px}
+@media (min-width:960px){
+  :root{--larg:min(100% - 160px,1240px)}
+  .hero h1{white-space:nowrap;font-size:clamp(4.6rem,7vw,9.6rem);line-height:.95}
+  .hero h1 .nm{display:inline-block}
+  .hero h1 .nm + .nm{margin-left:.22em}
+  .frase{font-size:1.3rem;max-width:34ch}
+  .ctas .pilula{padding:18px 32px;font-size:.72rem}
+
+  /* faixa "Faltam": em linha, de ponta a ponta do conteúdo */
+  .faltam{width:var(--larg);margin-inline:auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"mono rot quando" "mono cont quando";column-gap:104px;row-gap:14px;align-items:center;text-align:left;padding:56px 0;margin-top:72px;border-block:1px solid var(--linha)}
+  .faltam .mono{grid-area:mono;margin:0}
+  .faltam .mono .ini{font-size:4.6rem}
+  .faltam .rot{grid-area:rot;align-self:end;margin:0}
+  .faltam .contagem{grid-area:cont;align-self:start;margin:6px 0 0;max-width:560px;width:100%;grid-template-columns:repeat(4,1fr)}
+  .faltam .contagem div{padding:0 0 0 28px;text-align:left}
+  .faltam .contagem div:first-child{padding-left:0}
+  .faltam .mono{justify-self:start}
+  .faltam .contagem b{font-size:4rem}
+  .faltam .quando{grid-area:quando;text-align:right;font-size:1.7rem;max-width:14ch;margin:0}
+
+  .duas{grid-template-columns:1.08fr 1fr;column-gap:104px}
+  .bloco h2{font-size:clamp(3.2rem,4.6vw,5.4rem)}
+  .info strong,.info b{font-size:1.45rem}
+
+  /* traje em duas colunas */
+  #traje .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:112px;align-items:start}
+  #traje .eb{grid-column:1/-1}
+  #traje h2{grid-column:1;grid-row:2}
+  #traje .traje-estilo{grid-column:1;grid-row:3}
+  #traje .traje-obs{grid-column:1;grid-row:4;max-width:36ch}
+  #traje .traje-dir{grid-column:2;grid-row:2/5;padding-top:12px}
+  #traje .traje-dir .traje-bloco:first-of-type{margin-top:0}
+  #traje #bloco-paleta{grid-column:1/-1}
+  .looks{gap:40px;margin-top:0}
+
+  /* como chegar */
+  .faixa-local{min-height:720px}
+  .faixa-local .chegar-info{grid-template-columns:6fr 5fr;column-gap:96px}
+  .faixa-local .endereco{font-size:2rem;line-height:1.25}
+  .faixa-local .endereco .sep{display:none}
+  .faixa-local .endereco .end-nome,.faixa-local .endereco .end-rua{display:block}
+  .faixa-local .endereco .end-nome{font-size:2.7rem;line-height:1.1;margin-bottom:8px}
+  .faixa-local .endereco .end-rua{font-size:1.3rem;opacity:.92}
+
+  /* faixa final com os botões */
+  .fecho{padding:88px 0}
+  .fecho .acoes{width:var(--larg);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:48px}
+  .fecho-txt{display:block;text-align:left}
+  .fecho-tit{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,4.4vw,4.8rem);line-height:1;color:var(--musgo-escuro)}
+  .fecho-tit em{color:var(--em);font-weight:300}
+  .fecho-leg{margin-top:12px;font-size:1.1rem;opacity:.75}
+  .fecho-btns{display:flex;gap:14px}
+  .fecho .pilula{padding:20px 38px;font-size:.72rem}
+
+  /* rodapé em linha */
+  .rodape{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:left;padding:44px 0 40px;margin-top:0}
+  .rodape .mono{margin:0;justify-self:start}
+  .rodape .mono .ini{font-size:3.2rem}
+  .rodape .mono .lin{margin:10px 0 8px}
+  .rodape .mono .dt{padding-left:0}
+  .rodape .mono .lin{margin-left:0}
+  .rodape .nomes{font-size:2.2rem;text-align:center}
+  .rodape .fim{margin:0;font-size:1.2rem;justify-self:end;text-align:right}
+  .rodape .hash{display:none}
+  body:not(.pg-presenca) #presenca .rodape{padding:72px 0 56px;border-top:0}
+}
+@media (min-width:1500px){
+  :root{--larg:min(100% - 240px,1440px)}
+  body{font-size:1.12rem}
+  .hero h1{font-size:clamp(7rem,7.4vw,11rem)}
+  .faltam .contagem b{font-size:4.6rem}
+  .faltam .mono .ini{font-size:5.4rem}
+  .faltam .quando{font-size:1.9rem;max-width:none}
+}
+
+/* Confirmar (desktop): texto à esquerda, foto à direita */
+@media (min-width:960px){
+  body.pg-presenca #presenca .rsvp-grade{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:104px;align-items:start;justify-items:start;text-align:left;padding-bottom:0;margin-bottom:32px;min-height:0}
+  body.pg-presenca #presenca .rsvp-foto{display:block;grid-column:2;grid-row:1/-1;align-self:stretch;width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0}
+  body.pg-presenca #presenca .rsvp-grade h2{grid-column:1;grid-row:2;font-size:clamp(4.4rem,6.4vw,8rem);line-height:.95}
+  body.pg-presenca #presenca .rsvp-grade .leg{grid-column:1;grid-row:3;font-size:1.3rem;margin-top:20px}
+  body.pg-presenca #presenca .rsvp-grade .rsvp-acao{grid-column:1;grid-row:4;justify-items:start;margin-top:40px}
+  body.pg-presenca #presenca .rsvp-acao .botao-conf{padding:20px 38px;font-size:.74rem}
+  body.pg-presenca #presenca .rodape{padding:26px 0 4px;border-top:1px solid rgba(198,205,209,.25)}
+  body.pg-presenca #presenca .rodape .mono{margin:0;justify-self:start;text-align:left}
+  body.pg-presenca #presenca .rodape .mono .ini{font-size:3.2rem}
+  body.pg-presenca #presenca .rodape .mono .lin{margin:10px 0 8px;margin-left:0}
+  body.pg-presenca #presenca .rodape .mono .dt{padding-left:0}
+}
+@media (min-width:960px){.faltam .quando{white-space:nowrap;font-size:clamp(1.4rem,1.7vw,1.9rem)}}
 </style>
 <script>
 /* =====================================================================
@@ -1062,7 +1161,7 @@ const CASAL = {
   if (!(C.programacao||[]).length) $("#programacao").hidden = true;
 
   // como chegar
-  if (C.localNome || C.endereco) $("#endereco-bloco").textContent = [C.localNome, C.endereco].filter(Boolean).join(" · ");
+  if (C.localNome || C.endereco) { const eb = $("#endereco-bloco"); eb.replaceChildren(); if (C.localNome) eb.append(el("span","end-nome",C.localNome)); if (C.localNome && C.endereco) eb.append(el("span","sep"," · ")); if (C.endereco) eb.append(el("span","end-rua",C.endereco)); }
   const btn = $("#btn-mapa");
   const mapa = C.mapaUrl || (C.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((C.localNome? C.localNome+", ":"") + C.endereco) : null);
   if (mapa) btn.href = mapa; else { btn.classList.add("so-rascunho"); $("#pend-mapa").hidden = false; }
