@@ -917,6 +917,9 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
 }
 @media (min-width:960px){.faltam .mono .ini{font-size:7.4rem;line-height:.9}.faltam .mono{display:grid;justify-items:center;width:max-content}.faltam .mono .lin{margin:14px auto 10px}.faltam .mono .dt{padding-left:.3em;text-align:center}.faltam .mono .dt{font-size:.72rem}.faltam{column-gap:96px}}
 @media (min-width:1500px){.faltam .mono .ini{font-size:8.6rem}}
+.faltam.rev-tudo{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.faltam.rev-tudo.vem{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.faltam.rev-tudo{opacity:1;transform:none;transition:none}}
 </style>
 <script>
 /* =====================================================================
@@ -1106,8 +1109,8 @@ const CASAL = {
     mono($("#selo-topo"), "");
   }
   mono($("#selo-rodape"), dataOk ? p2(d.getDate()) + " · " + p2(d.getMonth()+1) + " · " + d.getFullYear() : "");
-  { const mt = $("#selo-topo");
-    if ("IntersectionObserver" in window) { mt.classList.add("rev"); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mt.classList.add("vem"); o.disconnect(); } }, {threshold:.6, rootMargin:"0px 0px -8% 0px"}); o.observe(mt); } }
+  { const fa = document.querySelector(".faltam");
+    if (fa && "IntersectionObserver" in window) { fa.classList.add("rev-tudo"); const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fa.classList.add("vem"); o.disconnect(); } }, {threshold:.35, rootMargin:"0px 0px -6% 0px"}); o.observe(fa); } }
   if (horaTxt) $("#d-hora").replaceChildren(el("strong","",horaTxt));
   if (C.localNome || C.endereco) {
     const nodes = [];
