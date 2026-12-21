@@ -934,6 +934,13 @@ html{background:#222c1f}
 .fecho{background-color:var(--creme)}
 body{background:#222c1f}
 @media (min-width:960px){.faltam{margin-top:0;padding-top:129px;box-shadow:0 0 0 100vmax var(--creme);clip-path:inset(0 -100vmax)}}
+html,body{background:#9a988f}
+@supports (height:100lvh){
+  @media (max-width:959px){
+    #inicio{min-height:calc(100lvh + 140px)}
+    .hero{padding-bottom:calc(110px + 140px + (100lvh - 100svh))}
+  }
+}
 </style>
 <script>
 /* =====================================================================
