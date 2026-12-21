@@ -8,7 +8,7 @@ var pronto=false,img=false,t0=Date.now();
 function tenta(){if(pronto)return;if(document.visibilityState!=="visible"&&Date.now()-t0<1500)return;var im=document.querySelector("#inicio .foto-fundo img");if(im&&!im.complete&&Date.now()-t0<3500)return;pronto=true;var vai=function(){requestAnimationFrame(function(){requestAnimationFrame(go)})};if(im&&im.decode){im.decode().then(vai,vai)}else vai()}
 document.addEventListener("visibilitychange",tenta);window.addEventListener("load",tenta);window.addEventListener("pageshow",tenta);window.addEventListener("focus",tenta);var iv=setInterval(function(){tenta();if(pronto)clearInterval(iv)},250);setTimeout(go,4500);})();
 </script>
-<style>html.intro-boot{background:#0b0e09}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
+<style>html.intro-boot{background:#1b2418}html.intro-boot body>*:not(#veu){visibility:hidden}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#222c1f">
@@ -928,7 +928,7 @@ body.pg-presenca #presenca>.wrap{flex:1;min-height:0;display:flex;flex-direction
     .hero{padding-bottom:calc(110px + (100lvh - 100svh))}
   }
 }
-@media (max-width:959px){.topo{padding-top:env(safe-area-inset-top,0px)}}
+@media (max-width:959px){.topo{padding-top:max(0px,calc(env(safe-area-inset-top,0px) - 14px))}.topo .wrap{min-height:54px}}
 html{background:#222c1f}
 #grande-dia,#como-chegar,.fecho{background-color:var(--creme)}
 .fecho{background-color:var(--creme)}
@@ -952,8 +952,8 @@ html,body{background:#9a988f}
 #som.mudo .off{display:block}
 body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
-html.intro-boot,html.intro-boot body,html.intro-pre:not(.intro-go),html.intro-pre:not(.intro-go) body{background:#0b0e09}
-html.intro-go.intro-pre,html.intro-go.intro-pre body{transition:background-color 1.4s ease 4.4s}
+html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#1b2418}
+html,body{background:#1b2418}
 </style>
 <script>
 /* =====================================================================
