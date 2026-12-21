@@ -951,6 +951,9 @@ html,body{background:#9a988f}
 #som.mudo .on{display:none}
 #som.mudo .off{display:block}
 body.pg-presenca #som,body.pg-presentes #som{display:grid}
+/* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
+html.intro-boot,html.intro-boot body,html.intro-pre:not(.intro-go),html.intro-pre:not(.intro-go) body{background:#0b0e09}
+html.intro-go.intro-pre,html.intro-go.intro-pre body{transition:background-color 5.4s cubic-bezier(.4,0,.2,1) .2s}
 </style>
 <script>
 /* =====================================================================
