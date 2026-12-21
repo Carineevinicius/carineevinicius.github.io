@@ -132,7 +132,7 @@ body:not(.rascunho) .pend,body:not(.rascunho) .so-rascunho,body:not(.rascunho) .
 .foto-fundo .ph svg{width:14px;height:14px}
 .foto-fundo.faixa-foto .ph{top:14px}
 
-#inicio{position:relative;color:var(--creme);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--musgo)}
+#inicio{position:relative;color:var(--creme);min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--musgo)}
 #inicio .foto-fundo{background:radial-gradient(ellipse 70% 40% at 75% 24%,rgba(244,236,214,.5),transparent 70%),linear-gradient(180deg,var(--h1) 0%,var(--h2) 38%,var(--h3) 70%,var(--h4) 100%)}
 #inicio::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,40,26,.35) 0%,rgba(31,40,26,0) 32%,rgba(31,40,26,.5) 64%,rgba(31,40,26,.84) 100%)}
 .hero{padding:110px 24px 96px;width:100%;max-width:1120px;margin-inline:auto}
@@ -463,7 +463,7 @@ body.volta #inicio .foto-fundo img{animation:none!important}
 body.pg-presentes .topo,body.pg-presenca .topo{background:rgba(35,46,28,1)}
 /* páginas internas no celular: cabem na tela, sem rolagem */
 @media (max-width:959px){
-  body.pg-presentes #presentes,body.pg-presenca #presenca{box-sizing:border-box;height:100vh;height:100svh;min-height:0;padding-top:84px;padding-bottom:22px;display:flex;flex-direction:column;overflow:hidden}
+  body.pg-presentes #presentes,body.pg-presenca #presenca{box-sizing:border-box;height:100vh;height:100svh;height:100dvh;min-height:0;padding-top:84px;padding-bottom:22px;display:flex;flex-direction:column;overflow:hidden}
   body.pg-presentes #presentes>.wrap,body.pg-presenca #presenca>.wrap{width:min(100% - 44px,720px)}
   body.pg-presentes #presentes .voltar{margin-bottom:14px;padding:2px 0}
   body.pg-presentes #presentes .duas{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}
