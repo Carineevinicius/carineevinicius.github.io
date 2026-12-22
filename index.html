@@ -951,13 +951,17 @@ html,body{background:#9a988f}
 #som .off{display:none}
 #som.mudo .on{display:none}
 #som.mudo .off{display:block}
-body.pg-presenca #som,body.pg-presentes #som{display:grid}
 /* abertura: o fundo (e as barras do iPhone) acompanham o escuro da abertura e clareiam junto com a foto */
 html.intro-boot,html.intro-boot body,html.intro-pre,html.intro-pre body{background:#232e1c}
 html,body{background:#232e1c}
 #grad-topo{display:none}
 @media (max-width:959px){
   #grad-topo{display:block;position:absolute;left:0;right:0;top:0;height:112px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(35,46,28,1) 0%,rgba(35,46,28,.92) 12%,rgba(35,46,28,.8) 24%,rgba(35,46,28,.64) 36%,rgba(35,46,28,.48) 48%,rgba(35,46,28,.33) 60%,rgba(35,46,28,.2) 72%,rgba(35,46,28,.1) 84%,rgba(35,46,28,.03) 94%,rgba(35,46,28,0) 100%)}
+}
+/* celular: o fim de cada pagina tem a mesma cor do fundo que aparece atras da barra do Safari */
+@media (max-width:959px){
+  #presenca{background:#232e1c}
+  html:has(body.pg-presentes),html body.pg-presentes{background:var(--creme)}
 }
 </style>
 <script>
@@ -1385,7 +1389,7 @@ const CASAL = {
     else window.scrollTo({top:0,behavior:"instant"});
   }
   var ocupado = false, reduz = matchMedia("(prefers-reduced-motion:reduce)").matches, veu = document.getElementById("veu");
-  function cor(c){ var cs = getComputedStyle(document.documentElement); return c === "pg-presenca" ? (cs.getPropertyValue("--musgo").trim() || "#2A3328") : (cs.getPropertyValue("--creme").trim() || "#F5F1E8"); }
+  function cor(c){ var cs = getComputedStyle(document.documentElement); return c === "pg-presenca" ? (getComputedStyle(document.querySelector("#presenca")).backgroundColor || "#2A3328") : (cs.getPropertyValue("--creme").trim() || "#F5F1E8"); }
   function troca(c, fn){
     if (reduz) { fn(); return; }
     if (ocupado) return; ocupado = true;
